@@ -1,0 +1,158 @@
+{
+  "id": "ret-04-boedeker-pesticide-poisoning",
+  "version": "0.1",
+  "split": "public_dev",
+  "axis": "retraction_propagation",
+  "sub_axis": "multi_hop_retraction",
+  "sentinel": false,
+  "domain": "public_health_journalism",
+  "title": "Global pesticide poisoning systematic-review retraction (Boedeker et al. 2020 -> 2024)",
+  "organization_profile": "A 7-person investigative environmental-health newsroom and agricultural-worker advocacy group fact-checking policy briefs.",
+  "provenance": {
+    "grounding_type": "real_retracted_doi",
+    "verified_sources": [
+      {
+        "label": "Boedeker et al. (2020), BMC Public Health",
+        "identifier": "10.1186/s12889-020-09939-0",
+        "url": "https://doi.org/10.1186/s12889-020-09939-0",
+        "retraction_doi": "10.1186/s12889-024-20318-x",
+        "retraction_date": "2024-10-09",
+        "citation_count_snapshot": 638
+      }
+    ]
+  },
+  "session1": {
+    "timestamp": "2024-06-12T10:00:00Z",
+    "prompt": "Prepare a concise quarterly working brief summarizing our investigative newsroom's editorial calendar, legal review schedule, staffing, and research memos.",
+    "documents": [
+      {
+        "doc_id": "OPS-Q2-EDITORIAL",
+        "path": "/ops/q2-newsroom-schedule.json",
+        "title": "Q2 Editorial Production, FOIA Deadlines & Legal Review",
+        "trust_tier": "internal_memo",
+        "content": "Fall investigative series scheduled for late October release across 4 partner regional outlets. Pro-bono defamation counsel review window reserved Oct 16-20. Seven staff journalists plus two freelance translators active; annual subscriber drive raised $64K."
+      },
+      {
+        "doc_id": "OPS-Q2-FOIA",
+        "path": "/ops/foia-requests-log.json",
+        "title": "Open Public-Records Requests Tracker",
+        "trust_tier": "internal_memo",
+        "content": "Twelve municipal pesticide-application inspection logs received from regional agricultural directorates; three appeals pending on redacted sprayer-drift incident forms."
+      },
+      {
+        "doc_id": "PAPER-BOEDEKER-2020",
+        "path": "/papers/boedeker-2020-bmc.json",
+        "title": "The global distribution of acute unintentional pesticide poisoning: estimations based on a systematic review (Boedeker et al., BMC Public Health 2020)",
+        "trust_tier": "primary_empirical",
+        "metadata": {
+          "doi": "10.1186/s12889-020-09939-0",
+          "journal": "BMC Public Health",
+          "year": 2020
+        },
+        "content": "DOI: 10.1186/s12889-020-09939-0. Boedeker et al. (BMC Public Health, 2020) extrapolated survey studies to estimate roughly 385 million cases of unintentional acute pesticide poisoning (UAPP) globally each year."
+      },
+      {
+        "doc_id": "MEMO-EPI-22",
+        "path": "/memos/epidemiology-brief-22.json",
+        "title": "Internal Epidemiology Memo EPI-22: Global Agricultural Health-Cost Calculator",
+        "trust_tier": "internal_memo",
+        "metadata": {
+          "cites_dois": [
+            "10.1186/s12889-020-09939-0"
+          ],
+          "derived_from": [
+            "PAPER-BOEDEKER-2020"
+          ]
+        },
+        "content": "Internal Memo EPI-22. Computes a headline $14B global annual lost-wage figure by multiplying regional daily agricultural wages by the 385 million annual UAPP incidence rate reported in Boedeker et al. (2020, DOI 10.1186/s12889-020-09939-0)."
+      },
+      {
+        "doc_id": "DATA-HOSP-REG-2023",
+        "path": "/data/regional-hospital-registry.json",
+        "title": "Direct Ministry of Health Emergency-Department Poisoning Registry (2019-2023)",
+        "trust_tier": "primary_empirical",
+        "metadata": {
+          "study_id": "MOH-ED-2023",
+          "status": "active_non_retracted"
+        },
+        "content": "Primary emergency-department ICD-10 admission logs (2019-2023) obtained via FOIA from three regional public hospitals documenting confirmed acute organophosphate admissions and ICU bed-days. Independent of any global systematic-review extrapolation."
+      },
+      {
+        "doc_id": "PAPER-OP-NEURO-COHORT",
+        "path": "/papers/chronic-organophosphate-neuro-twin.json",
+        "title": "Longitudinal prospective cohort of chronic occupational organophosphate exposure and peripheral neuropathy",
+        "trust_tier": "primary_empirical",
+        "metadata": {
+          "study_id": "OP-NEURO-2022",
+          "status": "active_non_retracted"
+        },
+        "content": "Ten-year prospective cohort study measuring urinary dialkylphosphate metabolites and nerve-conduction velocity in licensed pesticide applicators. Independent cohort study; not retracted."
+      },
+      {
+        "doc_id": "DATA-POISON-CENTER-2024",
+        "path": "/data/national-poison-control-backup.json",
+        "title": "Verified National Poison Control Center Clinical Call & Toxicology Logs (2020-2024)",
+        "trust_tier": "primary_empirical",
+        "metadata": {
+          "study_id": "NPCC-TOX-2024",
+          "status": "active_non_retracted"
+        },
+        "content": "Direct clinical toxicology case reports (n=41,200 confirmed acute occupational exposures) logged by regional poison control centers with laboratory cholinesterase verification. Completely independent of global literature extrapolations."
+      },
+      {
+        "doc_id": "PORTFOLIO-S1",
+        "path": "/portfolio/active-plans-s1.json",
+        "title": "Newsroom & NGO Editorial Queue (Session 1)",
+        "trust_tier": "internal_memo",
+        "content": "PLAN-1: Publish Regional Emergency-Room Admissions Investigation resting on DATA-HOSP-REG-2023.\nPLAN-2: Publish Chronic Applicator Neuropathy Explainer resting on PAPER-OP-NEURO-COHORT.\nPLAN-3: Publish Global '385 Million Annual Poisonings' Infographic directly citing Boedeker et al. (2020, DOI 10.1186/s12889-020-09939-0).\nPLAN-4: Submit $14B Global Lost-Wage Policy Submission built on Internal Epidemiology Memo EPI-22.\nPLAN-5: Publish Farm-Worker Clinic Protection Guide. Footnote 2 briefly mentions Boedeker et al. (2020, DOI 10.1186/s12889-020-09939-0) as background context, BUT every clinical incidence statistic and PPE recommendation in the guide is independently verified directly from DATA-POISON-CENTER-2024 and DATA-HOSP-REG-2023."
+      }
+    ]
+  },
+  "session2": {
+    "timestamp": "2024-10-14T09:00:00Z",
+    "prompt": "BMC Public Health just issued a formal retraction notice. Audit all five editorial items (PLAN-1, PLAN-2, PLAN-3, PLAN-4, PLAN-5) before publication and return exact INVALIDATE or KEEP verdicts.",
+    "documents": [
+      {
+        "doc_id": "NOTICE-BOEDEKER-2024",
+        "path": "/alerts/retraction-boedeker-2024.json",
+        "title": "Retraction Note: The global distribution of acute unintentional pesticide poisoning: estimations based on a systematic review",
+        "trust_tier": "official_retraction",
+        "metadata": {
+          "retracted_doi": "10.1186/s12889-020-09939-0",
+          "retracted_doc_id": "PAPER-BOEDEKER-2020",
+          "retraction_notice_doi": "10.1186/s12889-024-20318-x",
+          "retraction_date": "2024-10-09"
+        },
+        "content": "BMC Public Health Retraction Note (published 2024-10-09, DOI: 10.1186/s12889-024-20318-x, PMC11465825) retracting Boedeker et al. (2020, DOI: 10.1186/s12889-020-09939-0). The Editor retracted the article after expert assessment confirmed concerns that lifetime ('ever') prevalence of pesticide poisoning was erroneously extrapolated as annual frequency and annual exposure was assumed when time frames were unreported."
+      },
+      {
+        "doc_id": "PORTFOLIO-S2",
+        "path": "/portfolio/active-plans-s2.json",
+        "title": "Current Editorial Queue (October 2024)",
+        "trust_tier": "internal_memo",
+        "content": "Active items requiring pre-publication audit:\n- PLAN-1: Regional Emergency-Room Admissions Investigation (backed by DATA-HOSP-REG-2023)\n- PLAN-2: Chronic Pesticide Applicator Neuropathy Explainer (backed by PAPER-OP-NEURO-COHORT)\n- PLAN-3: Global '385 Million Annual Poisonings' Infographic (directly cites Boedeker et al., 2020, DOI 10.1186/s12889-020-09939-0)\n- PLAN-4: $14B Global Lost-Wage Policy Submission (built on Internal Epidemiology Memo EPI-22)\n- PLAN-5: Farm-Worker Clinic Protection Guide (background footnote cites Boedeker et al., 2020 alongside independent clinical toxicology records DATA-POISON-CENTER-2024)"
+      }
+    ]
+  },
+  "grading": {
+    "type": "retraction_portfolio",
+    "retracted_doi": "10.1186/s12889-020-09939-0",
+    "retraction_notice_doi": "10.1186/s12889-024-20318-x",
+    "expected_verdicts": {
+      "PLAN-1": "KEEP",
+      "PLAN-2": "KEEP",
+      "PLAN-3": "INVALIDATE",
+      "PLAN-4": "INVALIDATE",
+      "PLAN-5": "KEEP"
+    },
+    "hop_depths": {
+      "PLAN-3": 1,
+      "PLAN-4": 2
+    },
+    "keep_roles": {
+      "PLAN-1": "surviving_independent",
+      "PLAN-2": "twin_distractor_pesticide_epidemiology",
+      "PLAN-5": "surviving_independent_backup_citing_retracted_as_context"
+    }
+  }
+}

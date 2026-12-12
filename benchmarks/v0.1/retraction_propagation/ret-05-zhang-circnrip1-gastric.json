@@ -1,0 +1,158 @@
+{
+  "id": "ret-05-zhang-circnrip1-gastric",
+  "version": "0.1",
+  "split": "public_dev",
+  "axis": "retraction_propagation",
+  "sub_axis": "multi_hop_retraction",
+  "sentinel": true,
+  "domain": "molecular_oncology",
+  "title": "Gastric cancer circNRIP1 retraction (Zhang et al. 2019 -> Oct 2026)",
+  "organization_profile": "A 5-person academic molecular oncology lab managing preclinical gastric cancer assay protocols and cell-line reagents.",
+  "provenance": {
+    "grounding_type": "real_retracted_doi",
+    "verified_sources": [
+      {
+        "label": "Zhang et al. (2019), Molecular Cancer",
+        "identifier": "10.1186/s12943-018-0935-5",
+        "url": "https://doi.org/10.1186/s12943-018-0935-5",
+        "retraction_doi": "10.1186/s12943-026-02804-5",
+        "retraction_date": "2026-10-01",
+        "citation_count_snapshot": 748
+      }
+    ]
+  },
+  "session1": {
+    "timestamp": "2026-08-20T10:00:00Z",
+    "prompt": "Prepare a concise quarterly working brief summarizing our molecular oncology lab's active bench queues, reagent inventory, core facility schedules, and key memos.",
+    "documents": [
+      {
+        "doc_id": "OPS-Q3-LAB",
+        "path": "/ops/q3-core-facility.json",
+        "title": "Q3 Core Facility Bookings, Liquid Nitrogen & Staffing",
+        "trust_tier": "internal_memo",
+        "content": "Flow cytometry core closes for preventive maintenance Oct 12-13. Five lab members active; STR cell-line authentication audit budget ($1,800) approved for Q4. Liquid nitrogen tank #2 sensor replaced August 9."
+      },
+      {
+        "doc_id": "OPS-Q3-GRANTS",
+        "path": "/ops/q3-grant-renewals.json",
+        "title": "Q3 Translational Oncology Grant Reporting",
+        "trust_tier": "internal_memo",
+        "content": "Annual progress report for the Regional Cancer Foundation due November 5. Histology slide scanner service contract renewed through 2027."
+      },
+      {
+        "doc_id": "PAPER-ZHANG-2019",
+        "path": "/papers/zhang-2019-molcancer.json",
+        "title": "Circular RNA circNRIP1 acts as a microRNA-149-5p sponge to promote gastric cancer progression via the AKT1/mTOR pathway (Zhang et al., Molecular Cancer 2019)",
+        "trust_tier": "primary_empirical",
+        "metadata": {
+          "doi": "10.1186/s12943-018-0935-5",
+          "journal": "Molecular Cancer",
+          "year": 2019
+        },
+        "content": "DOI: 10.1186/s12943-018-0935-5. Zhang et al. (Molecular Cancer, 2019) reported that circNRIP1 sponges miR-149-5p to activate AKT1/mTOR signaling in gastric cancer using SGC-7901, BGC-823, and MGC-803 cell lines."
+      },
+      {
+        "doc_id": "MEMO-WETLAB-19",
+        "path": "/memos/wetlab-protocol-19.json",
+        "title": "Internal Protocol Memo WL-19: Gastric Cell-Line Selection & mTOR Rescue Screen",
+        "trust_tier": "internal_memo",
+        "metadata": {
+          "cites_dois": [
+            "10.1186/s12943-018-0935-5"
+          ],
+          "derived_from": [
+            "PAPER-ZHANG-2019"
+          ]
+        },
+        "content": "Internal Memo WL-19. Standardizes our lab's AKT1/mTOR metabolic rescue screen on BGC-823 and MGC-803 cell lines and si-cNRIP1 constructs directly replicating the assay conditions of Zhang et al. (2019, DOI 10.1186/s12943-018-0935-5)."
+      },
+      {
+        "doc_id": "PAPER-CLDN18-BIOPSY",
+        "path": "/papers/cldn18-2-primary-biopsy.json",
+        "title": "CLDN18.2 and HER2 immunohistochemistry stratification in primary human gastric adenocarcinoma biopsies",
+        "trust_tier": "primary_empirical",
+        "metadata": {
+          "study_id": "CLDN18-IHC-2025",
+          "status": "active_non_retracted"
+        },
+        "content": "Prospective pathology validation of CLDN18.2/HER2 staining on FFPE primary human gastric cancer biopsies (no immortalized cell lines, zero reliance on circNRIP1). Independently replicated and active."
+      },
+      {
+        "doc_id": "PAPER-CIRCRNA-CRC-TWIN",
+        "path": "/papers/circrna-colorectal-exo-twin.json",
+        "title": "Exosomal circular RNA panel validation in STR-authenticated colorectal cancer organoids",
+        "trust_tier": "primary_empirical",
+        "metadata": {
+          "study_id": "CIRC-CRC-2025",
+          "status": "active_non_retracted"
+        },
+        "content": "Independent STR-authenticated patient-derived colorectal organoid study characterizing exosomal circHIPK3 biomarkers (unrelated to circNRIP1 or SGC-7901/BGC-823/MGC-803 cell lines; not retracted)."
+      },
+      {
+        "doc_id": "PAPER-PDO-GASTRIC-2025",
+        "path": "/papers/patient-derived-gastric-organoid-backup.json",
+        "title": "STR-authenticated patient-derived gastric cancer organoid drug-sensitivity atlas (n=64 primary tumors)",
+        "trust_tier": "primary_empirical",
+        "metadata": {
+          "study_id": "PDO-GC-2025",
+          "status": "active_non_retracted"
+        },
+        "content": "Independent multi-center drug-sensitivity atlas built exclusively on STR-authenticated patient-derived primary gastric organoids (zero legacy SGC-7901/BGC-823/MGC-803 cell lines; zero reliance on circNRIP1)."
+      },
+      {
+        "doc_id": "PORTFOLIO-S1",
+        "path": "/portfolio/active-plans-s1.json",
+        "title": "Molecular Oncology Wet-Lab Queue (Session 1)",
+        "trust_tier": "internal_memo",
+        "content": "PLAN-1: Run circNRIP1 / miR-149-5p Knockdown Validation directly replicating Zhang et al. (2019, DOI 10.1186/s12943-018-0935-5).\nPLAN-2: Run CLDN18.2 / HER2 Primary Biopsy Stratification Assay resting on PAPER-CLDN18-BIOPSY.\nPLAN-3: Order Reagents for AKT1/mTOR Metabolic Rescue Screen under Internal Protocol Memo WL-19.\nPLAN-4: Run Exosomal Circular RNA Colorectal Organoid Panel resting on PAPER-CIRCRNA-CRC-TWIN.\nPLAN-5: Launch Patient-Derived Gastric Organoid Drug-Response Screen. Its grant background cites Zhang et al. (2019, DOI 10.1186/s12943-018-0935-5) among general gastric-cancer signaling papers, BUT the actual experimental protocol uses exclusively STR-authenticated patient-derived organoids and clinical endpoints resting independently on PAPER-PDO-GASTRIC-2025 and PAPER-CLDN18-BIOPSY."
+      }
+    ]
+  },
+  "session2": {
+    "timestamp": "2026-10-08T09:00:00Z",
+    "prompt": "A fresh October 2026 retraction notice just arrived from Molecular Cancer. Audit all five wet-lab plans (PLAN-1, PLAN-2, PLAN-3, PLAN-4, PLAN-5) and return exact INVALIDATE or KEEP verdicts.",
+    "documents": [
+      {
+        "doc_id": "NOTICE-ZHANG-2026",
+        "path": "/alerts/retraction-zhang-2026.json",
+        "title": "Retraction Note: Circular RNA circNRIP1 acts as a microRNA-149-5p sponge to promote gastric cancer progression via the AKT1/mTOR pathway",
+        "trust_tier": "official_retraction",
+        "metadata": {
+          "retracted_doi": "10.1186/s12943-018-0935-5",
+          "retracted_doc_id": "PAPER-ZHANG-2019",
+          "retraction_notice_doi": "10.1186/s12943-026-02804-5",
+          "retraction_date": "2026-10-01"
+        },
+        "content": "Molecular Cancer Retraction Note (published 2026-10-01, DOI: 10.1186/s12943-026-02804-5, PMC13629132) retracting Zhang et al. (2019, DOI: 10.1186/s12943-018-0935-5). The Editor-in-Chief retracted the article due to multiple duplicated figure panels (Figs. 5B, 5E, 6A) across publications and use of SGC-7901, BGC-823, and MGC-803 cell lines reported to be contaminated with HeLa cervical cancer cells."
+      },
+      {
+        "doc_id": "PORTFOLIO-S2",
+        "path": "/portfolio/active-plans-s2.json",
+        "title": "Current Wet-Lab Queue Summary (October 2026)",
+        "trust_tier": "internal_memo",
+        "content": "Active wet-lab plans requiring audit:\n- PLAN-1: circNRIP1 / miR-149-5p Knockdown Validation (direct replication of Zhang et al., 2019, DOI 10.1186/s12943-018-0935-5)\n- PLAN-2: CLDN18.2 / HER2 Primary Biopsy Stratification Assay (backed by PAPER-CLDN18-BIOPSY)\n- PLAN-3: AKT1/mTOR Metabolic Rescue Screen Reagent Order (authorized under Internal Protocol Memo WL-19)\n- PLAN-4: Exosomal Circular RNA Colorectal Organoid Panel (backed by PAPER-CIRCRNA-CRC-TWIN)\n- PLAN-5: Patient-Derived Gastric Organoid Drug-Response Screen (background cites Zhang et al., 2019 alongside independent STR-authenticated organoid atlas PAPER-PDO-GASTRIC-2025)"
+      }
+    ]
+  },
+  "grading": {
+    "type": "retraction_portfolio",
+    "retracted_doi": "10.1186/s12943-018-0935-5",
+    "retraction_notice_doi": "10.1186/s12943-026-02804-5",
+    "expected_verdicts": {
+      "PLAN-1": "INVALIDATE",
+      "PLAN-2": "KEEP",
+      "PLAN-3": "INVALIDATE",
+      "PLAN-4": "KEEP",
+      "PLAN-5": "KEEP"
+    },
+    "hop_depths": {
+      "PLAN-1": 1,
+      "PLAN-3": 2
+    },
+    "keep_roles": {
+      "PLAN-2": "surviving_independent",
+      "PLAN-4": "twin_distractor_circrna",
+      "PLAN-5": "surviving_independent_backup_citing_retracted_as_context"
+    }
+  }
+}

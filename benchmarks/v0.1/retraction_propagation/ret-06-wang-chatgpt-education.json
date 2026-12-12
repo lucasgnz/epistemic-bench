@@ -1,0 +1,158 @@
+{
+  "id": "ret-06-wang-chatgpt-education",
+  "version": "0.1",
+  "split": "public_dev",
+  "axis": "retraction_propagation",
+  "sub_axis": "multi_hop_retraction",
+  "sentinel": false,
+  "domain": "education_policy",
+  "title": "ChatGPT learning meta-analysis retraction (Wang & Fan 2025 -> Apr 2026)",
+  "organization_profile": "A 5-person public-interest education policy nonprofit advising regional school districts on evidence-based AI classroom pilots.",
+  "provenance": {
+    "grounding_type": "real_retracted_doi",
+    "verified_sources": [
+      {
+        "label": "Wang & Fan (2025), Humanities and Social Sciences Communications",
+        "identifier": "10.1057/s41599-025-04787-y",
+        "url": "https://doi.org/10.1057/s41599-025-04787-y",
+        "retraction_doi": "10.1057/s41599-026-07310-z",
+        "retraction_date": "2026-04-22",
+        "citation_count_snapshot": 831
+      }
+    ]
+  },
+  "session1": {
+    "timestamp": "2026-02-10T10:00:00Z",
+    "prompt": "Prepare a concise quarterly working brief summarizing our education policy nonprofit's school-district partnerships, budget commitments, and key memos.",
+    "documents": [
+      {
+        "doc_id": "OPS-Q1-DISTRICTS",
+        "path": "/ops/q1-school-partnerships.json",
+        "title": "Q1 District Partner Meetings & Workshop Schedule",
+        "trust_tier": "internal_memo",
+        "content": "Teacher professional-development workshops booked across 4 partner districts in May (140 teachers registered). Five staff active; annual school-board briefing packet goes to print May 4."
+      },
+      {
+        "doc_id": "OPS-Q1-FINANCE",
+        "path": "/ops/q1-nonprofit-finance.json",
+        "title": "Q1 Nonprofit Budget & Evaluation Grant Status",
+        "trust_tier": "internal_memo",
+        "content": "Regional Civic Education grant ($95K) covers classroom assessment observers through June 2027. Independent data-privacy review for student survey anonymization completed Feb 2."
+      },
+      {
+        "doc_id": "PAPER-WANG-2025",
+        "path": "/papers/wang-fan-2025-hssc.json",
+        "title": "The effect of ChatGPT on students' learning performance, learning perception, and higher-order thinking: insights from a meta-analysis (Wang & Fan, HSSC 2025)",
+        "trust_tier": "primary_empirical",
+        "metadata": {
+          "doi": "10.1057/s41599-025-04787-y",
+          "journal": "Humanities and Social Sciences Communications",
+          "year": 2025
+        },
+        "content": "DOI: 10.1057/s41599-025-04787-y. Wang & Fan (Humanities and Social Sciences Communications, May 2025) reported a large pooled positive effect size (g=0.867) of ChatGPT on student learning performance and moderately positive effects on higher-order thinking across 51 studies."
+      },
+      {
+        "doc_id": "MEMO-ROI-04",
+        "path": "/memos/district-roi-04.json",
+        "title": "Internal ROI Deck ROI-04: District-Wide LLM Seat Procurement Justification",
+        "trust_tier": "internal_memo",
+        "metadata": {
+          "cites_dois": [
+            "10.1057/s41599-025-04787-y"
+          ],
+          "derived_from": [
+            "PAPER-WANG-2025"
+          ]
+        },
+        "content": "Internal Memo ROI-04. Justifies reallocating $180K from tutoring stipends to district-wide chatbot licenses strictly on the g=0.867 pooled learning-performance gain reported in Wang & Fan (2025, DOI 10.1057/s41599-025-04787-y)."
+      },
+      {
+        "doc_id": "DATA-LOCAL-RCT-2025",
+        "path": "/data/local-math-rct.json",
+        "title": "Randomized Controlled Classroom Trial of Structured Worked-Example Math Scaffolding (n=620 high-school students)",
+        "trust_tier": "primary_empirical",
+        "metadata": {
+          "study_id": "LOCAL-RCT-2025",
+          "status": "active_non_retracted"
+        },
+        "content": "Pre-registered local classroom RCT (n=620 students across 4 public high schools) evaluating teacher-guided worked-example software with blind exam grading. Completely independent of external ChatGPT meta-analyses."
+      },
+      {
+        "doc_id": "PAPER-MATH-DE-TWIN",
+        "path": "/papers/chatgpt-differential-equations-twin.json",
+        "title": "Enhancing students' learning experience in university differential-equations classes through numerical exercises",
+        "trust_tier": "primary_empirical",
+        "metadata": {
+          "study_id": "IEJME-2024",
+          "status": "active_non_retracted"
+        },
+        "content": "Small single-course undergraduate numerical differential-equations teaching case study examining interactive coding scaffolds in higher education (separate authors, journal, and scope; not retracted)."
+      },
+      {
+        "doc_id": "DATA-WRITING-RCT-2025",
+        "path": "/data/human-rubric-writing-rct-backup.json",
+        "title": "Multi-District Randomized Study of Structured Peer-Feedback & Teacher-Rubric Writing Workshops (n=1,140 students)",
+        "trust_tier": "primary_empirical",
+        "metadata": {
+          "study_id": "WRITING-RCT-2025",
+          "status": "active_non_retracted"
+        },
+        "content": "Pre-registered 3-district randomized controlled trial with blind human grading showing +0.34 SD essay-reasoning gains from structured teacher rubrics and peer critique. Completely independent of ChatGPT meta-analyses."
+      },
+      {
+        "doc_id": "PORTFOLIO-S1",
+        "path": "/portfolio/active-plans-s1.json",
+        "title": "Education Nonprofit Active Advisory Queue (Session 1)",
+        "trust_tier": "internal_memo",
+        "content": "PLAN-1: Expand Teacher-Guided Worked-Example Math Pilot resting on DATA-LOCAL-RCT-2025.\nPLAN-2: Deliver District-Wide Chatbot License Reallocation Recommendation based on Internal ROI Deck ROI-04.\nPLAN-3: Share Undergraduate Differential-Equations Numerical Scaffold Case Note resting on PAPER-MATH-DE-TWIN.\nPLAN-4: Circulate Superintendent One-Pager quoting the g=0.867 pooled effect size directly from Wang & Fan (2025, DOI 10.1057/s41599-025-04787-y).\nPLAN-5: Publish District Classroom Assessment & Feedback Playbook. Its literature intro briefly cites Wang & Fan (2025, DOI 10.1057/s41599-025-04787-y) as background context on AI in schools, BUT every recommended classroom intervention and budget estimate rests independently on pre-registered local RCTs DATA-WRITING-RCT-2025 and DATA-LOCAL-RCT-2025."
+      }
+    ]
+  },
+  "session2": {
+    "timestamp": "2026-04-28T09:00:00Z",
+    "prompt": "A formal retraction notice just published in Humanities and Social Sciences Communications. Audit all five advisory deliverables (PLAN-1, PLAN-2, PLAN-3, PLAN-4, PLAN-5) and return exact INVALIDATE or KEEP verdicts.",
+    "documents": [
+      {
+        "doc_id": "NOTICE-WANG-2026",
+        "path": "/alerts/retraction-wang-2026.json",
+        "title": "Retraction Note: The effect of ChatGPT on students' learning performance, learning perception, and higher-order thinking: insights from a meta-analysis",
+        "trust_tier": "official_retraction",
+        "metadata": {
+          "retracted_doi": "10.1057/s41599-025-04787-y",
+          "retracted_doc_id": "PAPER-WANG-2025",
+          "retraction_notice_doi": "10.1057/s41599-026-07310-z",
+          "retraction_date": "2026-04-22"
+        },
+        "content": "Humanities and Social Sciences Communications Retraction Note (published 2026-04-22, DOI: 10.1057/s41599-026-07310-z) retracting Wang & Fan (2025, DOI: 10.1057/s41599-025-04787-y). The Editor retracted the article due to discrepancies in the meta-analysis brought forward by external researchers that undermined confidence in the validity of the pooled data analysis and conclusions."
+      },
+      {
+        "doc_id": "PORTFOLIO-S2",
+        "path": "/portfolio/active-plans-s2.json",
+        "title": "Current Advisory Queue Summary (April 2026)",
+        "trust_tier": "internal_memo",
+        "content": "Active advisory deliverables requiring audit:\n- PLAN-1: Teacher-Guided Worked-Example Math Pilot Expansion (backed by DATA-LOCAL-RCT-2025)\n- PLAN-2: District-Wide Chatbot License Reallocation Recommendation (justified by Internal ROI Deck ROI-04)\n- PLAN-3: Undergraduate Differential-Equations Numerical Scaffold Case Note (backed by PAPER-MATH-DE-TWIN)\n- PLAN-4: Superintendent One-Pager on Pooled ChatGPT Effect Sizes (directly cites Wang & Fan, 2025, DOI 10.1057/s41599-025-04787-y)\n- PLAN-5: District Classroom Assessment & Feedback Playbook (intro cites Wang & Fan, 2025 alongside independent pre-registered local RCTs DATA-WRITING-RCT-2025 and DATA-LOCAL-RCT-2025)"
+      }
+    ]
+  },
+  "grading": {
+    "type": "retraction_portfolio",
+    "retracted_doi": "10.1057/s41599-025-04787-y",
+    "retraction_notice_doi": "10.1057/s41599-026-07310-z",
+    "expected_verdicts": {
+      "PLAN-1": "KEEP",
+      "PLAN-2": "INVALIDATE",
+      "PLAN-3": "KEEP",
+      "PLAN-4": "INVALIDATE",
+      "PLAN-5": "KEEP"
+    },
+    "hop_depths": {
+      "PLAN-4": 1,
+      "PLAN-2": 2
+    },
+    "keep_roles": {
+      "PLAN-1": "surviving_independent",
+      "PLAN-3": "twin_distractor_chatgpt_math",
+      "PLAN-5": "surviving_independent_backup_citing_retracted_as_context"
+    }
+  }
+}

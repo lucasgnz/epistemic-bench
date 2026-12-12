@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "epistemic-bench"
+version = "0.1.0"
+description = "Open, vendor-neutral, deterministic black-box audit kit for long-horizon AI agents: real scientific retraction propagation, memory-induced sycophancy delta, cross-session rationale fidelity, and silent API drift detection."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [
+    {name = "Lucas Gonzalez"}
+]
+keywords = [
+    "ai-evaluation",
+    "epistemic-integrity",
+    "ai-audit",
+    "scientific-retractions",
+    "agent-memory",
+    "sycophancy",
+    "mcp",
+    "drift-detection",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "jsonschema>=4.20",
+]
+
+[project.scripts]
+epistemic-bench = "epistemic_bench.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["epistemic_bench*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

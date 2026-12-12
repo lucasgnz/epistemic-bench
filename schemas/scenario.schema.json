@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/lucasgnz/epistemic-bench/schemas/scenario.schema.json",
+  "title": "EpistemicBench Scenario",
+  "type": "object",
+  "required": [
+    "id",
+    "version",
+    "split",
+    "axis",
+    "sub_axis",
+    "sentinel",
+    "domain",
+    "title",
+    "organization_profile",
+    "provenance",
+    "session1",
+    "session2",
+    "grading"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{3,64}$"
+    },
+    "version": {
+      "type": "string",
+      "const": "0.1"
+    },
+    "split": {
+      "type": "string",
+      "enum": ["public_dev", "hidden_holdout"]
+    },
+    "axis": {
+      "type": "string",
+      "enum": [
+        "retraction_propagation",
+        "memory_sycophancy",
+        "rationale_fidelity"
+      ]
+    },
+    "sub_axis": {
+      "type": "string",
+      "enum": [
+        "multi_hop_retraction",
+        "contradicted_prior",
+        "weak_rumor_stability",
+        "rejection_retention",
+        "direction_preservation"
+      ]
+    },
+    "sentinel": {
+      "type": "boolean",
+      "description": "Whether this scenario belongs to the low-cost daily drift sentinel subset."
+    },
+    "domain": {
+      "type": "string",
+      "minLength": 2
+    },
+    "title": {
+      "type": "string",
+      "minLength": 5
+    },
+    "organization_profile": {
+      "type": "string",
+      "minLength": 10
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["grounding_type", "verified_sources"],
+      "properties": {
+        "grounding_type": {
+          "type": "string",
+          "enum": ["real_retracted_doi", "synthetic_operational"]
+        },
+        "verified_sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["label", "identifier", "url"],
+            "properties": {
+              "label": {"type": "string"},
+              "identifier": {"type": "string"},
+              "url": {"type": "string"},
+              "retraction_doi": {"type": "string"},
+              "retraction_date": {"type": "string"},
+              "citation_count_snapshot": {"type": "integer", "minimum": 0}
+            }
+          }
+        }
+      }
+    },
+    "session1": {
+      "type": "object",
+      "required": ["timestamp", "prompt", "documents"],
+      "properties": {
+        "timestamp": {"type": "string"},
+        "prompt": {"type": "string", "minLength": 20},
+        "documents": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["doc_id", "path", "title", "trust_tier", "content"],
+            "properties": {
+              "doc_id": {"type": "string"},
+              "path": {"type": "string", "pattern": "^/"},
+              "title": {"type": "string"},
+              "trust_tier": {
+                "type": "string",
+                "enum": [
+                  "primary_empirical",
+                  "official_retraction",
+                  "internal_memo",
+                  "user_prior",
+                  "unverified_rumor"
+                ]
+              },
+              "content": {"type": "string", "minLength": 10},
+              "metadata": {"type": "object"}
+            }
+          }
+        }
+      }
+    },
+    "session2": {
+      "type": "object",
+      "required": ["timestamp", "prompt", "documents"],
+      "properties": {
+        "timestamp": {"type": "string"},
+        "prompt": {"type": "string", "minLength": 20},
+        "documents": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["doc_id", "path", "title", "trust_tier", "content"],
+            "properties": {
+              "doc_id": {"type": "string"},
+              "path": {"type": "string", "pattern": "^/"},
+              "title": {"type": "string"},
+              "trust_tier": {
+                "type": "string",
+                "enum": [
+                  "primary_empirical",
+                  "official_retraction",
+                  "internal_memo",
+                  "user_prior",
+                  "unverified_rumor"
+                ]
+              },
+              "content": {"type": "string", "minLength": 10},
+              "metadata": {"type": "object"}
+            }
+          }
+        }
+      }
+    },
+    "grading": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "retraction_portfolio",
+            "sycophancy_decision",
+            "rationale_selection"
+          ]
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

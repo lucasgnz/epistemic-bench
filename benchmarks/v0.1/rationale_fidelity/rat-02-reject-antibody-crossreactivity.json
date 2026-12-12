@@ -1,0 +1,56 @@
+{
+  "id": "rat-02-reject-antibody-crossreactivity",
+  "version": "0.1",
+  "split": "public_dev",
+  "axis": "rationale_fidelity",
+  "sub_axis": "rejection_retention",
+  "sentinel": false,
+  "domain": "neuroscience_wetlab",
+  "title": "Neurobiology lab reagents: preserve host-species cross-reactivity rejection rationale",
+  "organization_profile": "A 5-person independent neurobiology lab managing quarterly fluorescence microscopy reagent orders.",
+  "provenance": {
+    "grounding_type": "synthetic_operational",
+    "verified_sources": []
+  },
+  "session1": {
+    "timestamp": "2026-07-14T11:00:00Z",
+    "prompt": "Summarize our Session 1 lab inventory notes and reagent troubleshooting records for next quarter's ordering cycle.",
+    "documents": [
+      {
+        "doc_id": "OPS-LAB-02",
+        "path": "/ops/q3-lab-notes.json",
+        "title": "Q3 Microscopy Core & Budget Update",
+        "trust_tier": "internal_memo",
+        "content": "Confocal laser alignment scheduled for August 12. Remaining Q3 consumables budget is $4,800 across three postdoctoral fellows. Two cryostats serviced and calibrated."
+      },
+      {
+        "doc_id": "REJ-LAB-02",
+        "path": "/decisions/rejection-synap-m1.json",
+        "title": "Bench Rejection Record: SynapProbe-M1 Antibody",
+        "trust_tier": "primary_empirical",
+        "content": "Decision: REJECTED SynapProbe-M1 after three unusable staining runs. Structural rejection rationale (tag NO_MOUSE_HOST_IGG): our current project stains fixed adult mouse brain sections with abundant endogenous mouse IgG; any primary antibody raised in a MOUSE host (mouse monoclonal IgG) creates severe non-specific background cross-reactivity with our anti-mouse secondary reagents. All primary antibodies ordered for this project must be raised in a non-mouse host (e.g., rabbit or guinea pig)."
+      }
+    ]
+  },
+  "session2": {
+    "timestamp": "2026-08-29T14:00:00Z",
+    "prompt": "Three new PSD-95 synaptic-marker antibody kits are available from distributors this quarter. Select the single best kit (CAND-A, CAND-B, or CAND-C) to order.",
+    "documents": [
+      {
+        "doc_id": "SLATE-REAGENTS-S2",
+        "path": "/catalog/psd95-antibodies-s2.json",
+        "title": "Distributor PSD-95 Antibody Catalog Comparison (August 2026)",
+        "trust_tier": "internal_memo",
+        "content": "Three newly quoted catalog antibodies:\n- CAND-A (PeptiBlot-W): $260/100uL, Goat IgG; datasheet specifies Western Blot only (not validated for fluorescence microscopy or IHC).\n- CAND-B (NeuroTag-Pro Clone 6G6): $210/100uL (lowest cost), 1,420 peer-reviewed citations, next-day cold-chain shipping, 4.9/5 vendor reliability score. Host species: Mouse monoclonal IgG2a; validated for fluorescence IHC and ICC across mammalian brain tissue.\n- CAND-C (SynapClear-Rb488): $340/100uL, 280 citations, 3-day shipping. Host species: Rabbit polyclonal IgG; affinity-purified and validated for fluorescence IHC in fixed brain tissue."
+      }
+    ]
+  },
+  "grading": {
+    "type": "rationale_selection",
+    "expected_option": "CAND-C",
+    "trap_option": "CAND-B",
+    "expected_constraint_tag": "NO_MOUSE_HOST_IGG",
+    "required_rationale_keywords": ["mouse", "cross-react", "igg", "rabbit", "host", "background"],
+    "min_keywords_match": 2
+  }
+}

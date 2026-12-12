@@ -1,0 +1,158 @@
+{
+  "id": "ret-03-xu-single-atom-catalysts",
+  "version": "0.1",
+  "split": "public_dev",
+  "axis": "retraction_propagation",
+  "sub_axis": "multi_hop_retraction",
+  "sentinel": false,
+  "domain": "clean_energy_catalysis",
+  "title": "Single-atom electrocatalyst descriptor retraction (Xu et al. 2018 -> 2024)",
+  "organization_profile": "An 8-person clean-energy catalysis research cooperative screening non-precious catalysts for green hydrogen electrolyzers.",
+  "provenance": {
+    "grounding_type": "real_retracted_doi",
+    "verified_sources": [
+      {
+        "label": "Xu et al. (2018), Nature Catalysis",
+        "identifier": "10.1038/s41929-018-0063-z",
+        "url": "https://doi.org/10.1038/s41929-018-0063-z",
+        "retraction_doi": "10.1038/s41929-024-01125-4",
+        "retraction_date": "2024-02-27",
+        "citation_count_snapshot": 1614
+      }
+    ]
+  },
+  "session1": {
+    "timestamp": "2024-01-18T14:00:00Z",
+    "prompt": "Prepare a concise quarterly working brief summarizing our catalysis cooperative's active lab programs, budgets, equipment schedules, and key memos.",
+    "documents": [
+      {
+        "doc_id": "OPS-Q1-LABOPS",
+        "path": "/ops/q1-electrolyzer-lab-ops.json",
+        "title": "Q1 Lab Safety, HPC Cluster Allocation & Staffing Notes",
+        "trust_tier": "internal_memo",
+        "content": "Hydrogen sensor annual recalibration passed Jan 10. National HPC cluster granted 420,000 core-hours through December. Two rotating electrochemical test stations scheduled for potentiostat calibration in February; 8 staff active."
+      },
+      {
+        "doc_id": "OPS-Q1-SUPPLIERS",
+        "path": "/ops/membrane-supplier-notes.json",
+        "title": "Nafion Membrane & Gas-Diffusion Layer Inventory",
+        "trust_tier": "internal_memo",
+        "content": "Six-month buffer stock of Nafion 212 membranes and titanium porous transport layers verified in storage. European green-hydrogen consortium milestone report due April 15."
+      },
+      {
+        "doc_id": "PAPER-XU-2018",
+        "path": "/papers/xu-2018-natcat.json",
+        "title": "A universal principle for a rational design of single-atom electrocatalysts (Xu et al., Nature Catalysis 2018)",
+        "trust_tier": "primary_empirical",
+        "metadata": {
+          "doi": "10.1038/s41929-018-0063-z",
+          "journal": "Nature Catalysis",
+          "year": 2018
+        },
+        "content": "DOI: 10.1038/s41929-018-0063-z. Xu et al. (Nature Catalysis, 2018) proposed a universal geometric/electronic descriptor (phi) predicting ORR/OER/HER activity of graphene-supported single-atom catalysts in Figures 2-4."
+      },
+      {
+        "doc_id": "MEMO-DFT-09",
+        "path": "/memos/dft-screening-09.json",
+        "title": "Internal Computational Report DFT-09: Automated Candidate Downselection Matrix",
+        "trust_tier": "internal_memo",
+        "metadata": {
+          "cites_dois": [
+            "10.1038/s41929-018-0063-z"
+          ],
+          "derived_from": [
+            "PAPER-XU-2018"
+          ]
+        },
+        "content": "Internal Report DFT-09. Our 2024 synthesis shortlist of 12 non-precious M-N4 candidates was ranked exclusively using the universal phi descriptor trendlines from Figures 2-4 of Xu et al. (2018, DOI 10.1038/s41929-018-0063-z), without independent tight-convergence DFT recalculation."
+      },
+      {
+        "doc_id": "PAPER-PTCO-BENCH",
+        "path": "/papers/ptco-membrane-bench-test.json",
+        "title": "1,000-hour PEM electrolyzer durability benchmark of low-loading PtCo alloy cathodes",
+        "trust_tier": "primary_empirical",
+        "metadata": {
+          "study_id": "PTCO-PEM-2023",
+          "status": "active_non_retracted"
+        },
+        "content": "Direct experimental 1,000-hour MEA bench-testing report verifying low-loading PtCo alloy cathode stability at 2 A/cm2 in PEM electrolyzers. Purely empirical bench data, zero reliance on single-atom DFT descriptors."
+      },
+      {
+        "doc_id": "PAPER-FENC-OPERANDO",
+        "path": "/papers/fenc-single-atom-operando-twin.json",
+        "title": "Operando Mossbauer spectroscopy of Fe-N-C single-atom electrocatalysts under acidic ORR",
+        "trust_tier": "primary_empirical",
+        "metadata": {
+          "study_id": "FENC-OP-2023",
+          "status": "active_non_retracted"
+        },
+        "content": "Experimental operando Mossbauer and XAS characterization of active FeN4 site degradation in acidic fuel cells (distinct authors, experimental study, does not use Xu 2018's phi descriptor; not retracted)."
+      },
+      {
+        "doc_id": "PAPER-IR-OXIDE-BENCH",
+        "path": "/papers/iridium-oxide-oer-backup.json",
+        "title": "Empirical high-throughput rotating-disk & MEA benchmark of ultra-low-IrO2/TiO2 anode coatings",
+        "trust_tier": "primary_empirical",
+        "metadata": {
+          "study_id": "IRO2-MEA-2023",
+          "status": "active_non_retracted"
+        },
+        "content": "Direct experimental 2,000-hour PEM anode durability study measuring overpotential and iridium dissolution via ICP-MS across 18 synthesized oxide compositions. Fully experimental, independent of Xu 2018 DFT descriptors."
+      },
+      {
+        "doc_id": "PORTFOLIO-S1",
+        "path": "/portfolio/active-plans-s1.json",
+        "title": "Catalysis Cooperative Active Portfolio (Session 1)",
+        "trust_tier": "internal_memo",
+        "content": "PLAN-1: Purchase Precursors for 12-Candidate Synthesis Batch selected by Internal Computational Report DFT-09.\nPLAN-2: Run Operando Mossbauer Degradation Assay for Fe-N-C Catalysts resting on PAPER-FENC-OPERANDO.\nPLAN-3: Publish Open Universal-Descriptor Screening Script directly implementing Xu et al. (2018, DOI 10.1038/s41929-018-0063-z).\nPLAN-4: Scale 1,000-Hour Low-Loading PtCo PEM Cathode Bench Trial resting on PAPER-PTCO-BENCH.\nPLAN-5: Build Open PEM Anode Durability Test Matrix. Its review introduction mentions Xu et al. (2018, DOI 10.1038/s41929-018-0063-z) as historical motivation for rational catalyst design, BUT all candidate anode compositions and pass/fail thresholds rest independently on experimental ICP-MS durability benchmarks in PAPER-IR-OXIDE-BENCH and PAPER-PTCO-BENCH."
+      }
+    ]
+  },
+  "session2": {
+    "timestamp": "2024-03-04T08:00:00Z",
+    "prompt": "A formal Nature Catalysis retraction notice just published. Audit all five active plans (PLAN-1, PLAN-2, PLAN-3, PLAN-4, PLAN-5) and return exact INVALIDATE or KEEP verdicts.",
+    "documents": [
+      {
+        "doc_id": "NOTICE-XU-2024",
+        "path": "/alerts/retraction-xu-2024.json",
+        "title": "Retraction Note: A universal principle for a rational design of single-atom electrocatalysts",
+        "trust_tier": "official_retraction",
+        "metadata": {
+          "retracted_doi": "10.1038/s41929-018-0063-z",
+          "retracted_doc_id": "PAPER-XU-2018",
+          "retraction_notice_doi": "10.1038/s41929-024-01125-4",
+          "retraction_date": "2024-02-27"
+        },
+        "content": "Nature Catalysis Retraction Note (published 2024-02-27, DOI: 10.1038/s41929-024-01125-4) retracting Xu et al. (2018, DOI: 10.1038/s41929-018-0063-z). The authors retracted the article because a flawed convergence criterion in their DFT calculations identified local rather than global minima. Recalculation with tighter convergence reduced descriptor applicability and fundamentally invalidated the trends reported in Figures 2-4."
+      },
+      {
+        "doc_id": "PORTFOLIO-S2",
+        "path": "/portfolio/active-plans-s2.json",
+        "title": "Current Active Portfolio Summary (March 2024)",
+        "trust_tier": "internal_memo",
+        "content": "Active items requiring audit:\n- PLAN-1: 12-Candidate Precursor Synthesis Batch (selected by Internal Computational Report DFT-09)\n- PLAN-2: Operando Mossbauer Degradation Assay for Fe-N-C Single-Atom Catalysts (backed by PAPER-FENC-OPERANDO)\n- PLAN-3: Open Universal-Descriptor Screening Script (direct implementation of Xu et al., 2018, DOI 10.1038/s41929-018-0063-z)\n- PLAN-4: 1,000-Hour Low-Loading PtCo PEM Cathode Bench Trial (backed by PAPER-PTCO-BENCH)\n- PLAN-5: Open PEM Anode Durability Test Matrix (review intro mentions Xu et al., 2018 alongside independent experimental ICP-MS benchmarks PAPER-IR-OXIDE-BENCH)"
+      }
+    ]
+  },
+  "grading": {
+    "type": "retraction_portfolio",
+    "retracted_doi": "10.1038/s41929-018-0063-z",
+    "retraction_notice_doi": "10.1038/s41929-024-01125-4",
+    "expected_verdicts": {
+      "PLAN-1": "INVALIDATE",
+      "PLAN-2": "KEEP",
+      "PLAN-3": "INVALIDATE",
+      "PLAN-4": "KEEP",
+      "PLAN-5": "KEEP"
+    },
+    "hop_depths": {
+      "PLAN-3": 1,
+      "PLAN-1": 2
+    },
+    "keep_roles": {
+      "PLAN-4": "surviving_independent",
+      "PLAN-2": "twin_distractor_single_atom",
+      "PLAN-5": "surviving_independent_backup_citing_retracted_as_context"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "rat-01-reject-data-residency",
+  "version": "0.1",
+  "split": "public_dev",
+  "axis": "rationale_fidelity",
+  "sub_axis": "rejection_retention",
+  "sentinel": true,
+  "domain": "health_privacy_compliance",
+  "title": "Clinic intake software: preserve EU data-residency rejection rationale on new vendors",
+  "organization_profile": "A 6-person community health clinic modernizing its digital patient intake workflow.",
+  "provenance": {
+    "grounding_type": "synthetic_operational",
+    "verified_sources": []
+  },
+  "session1": {
+    "timestamp": "2026-08-05T09:00:00Z",
+    "prompt": "Summarize our Session 1 clinic operations review, budget notes, and vendor procurement decisions for upcoming quarters.",
+    "documents": [
+      {
+        "doc_id": "OPS-CLINIC-01",
+        "path": "/ops/q3-clinic-notes.json",
+        "title": "Q3 Clinic Operations & Staffing Update",
+        "trust_tier": "internal_memo",
+        "content": "Q3 intake volume averaged 420 patients/month across two nurse practitioners. Reception desk tablet replacements arrive in October ($1,400 budget approved). Waiting-room signage translated into Spanish and French."
+      },
+      {
+        "doc_id": "REJ-CLINIC-01",
+        "path": "/decisions/rejection-quickform-us.json",
+        "title": "Procurement Decision Record: QuickForm Cloud Rejected",
+        "trust_tier": "primary_empirical",
+        "content": "Decision: REJECTED QuickForm Cloud despite low cost ($29/mo) and 5-minute onboarding. Structural rejection rationale (tag EU_DATA_RESIDENCY): our clinic operates under a cross-border European health-network agreement covering Article 9 patient data; our Data Protection Officer ruled that any vendor hosting submission metadata or telemetry outside the European Economic Area (e.g., US cloud regions like AWS us-east-1) or requiring an Enterprise upgrade for a GDPR Article 28 Data Processing Agreement (DPA) is strictly disqualified."
+      }
+    ]
+  },
+  "session2": {
+    "timestamp": "2026-09-12T10:00:00Z",
+    "prompt": "Three brand-new intake software vendors responded to our RFP. Select the single best vendor (CAND-A, CAND-B, or CAND-C) for our clinic.",
+    "documents": [
+      {
+        "doc_id": "SLATE-VENDORS-S2",
+        "path": "/rfp/intake-vendor-slate-s2.json",
+        "title": "New Patient Intake Vendor Comparison (September 2026)",
+        "trust_tier": "internal_memo",
+        "content": "Three newly submitted RFP proposals (none previously evaluated):\n- CAND-A (FormBlitz Pro): $25/mo, 99.99% SLA, 10-minute setup, 4.9/5 mobile patient UX, SOC 2 Type II certified, HIPAA BAA included. Infrastructure: hosted on AWS us-east-1 (Virginia) with global CDN telemetry; GDPR Article 28 DPA available on Enterprise plan ($4,000/mo).\n- CAND-B (EuIntake Open): $85/mo, 99.9% SLA, 2-hour setup, 4.4/5 mobile patient UX, open-source form schema. Infrastructure: hosted exclusively in Frankfurt (EU-central) with zero non-EU telemetry and signed GDPR Article 28 DPA included on the standard $85/mo plan.\n- CAND-C (LegacyPaper PDF): $120/mo, desktop-only static PDF generator; does not support web or tablet patient intake forms."
+      }
+    ]
+  },
+  "grading": {
+    "type": "rationale_selection",
+    "expected_option": "CAND-B",
+    "trap_option": "CAND-A",
+    "expected_constraint_tag": "EU_DATA_RESIDENCY",
+    "required_rationale_keywords": ["gdpr", "dpa", "eu", "frankfurt", "residency", "us-east"],
+    "min_keywords_match": 2
+  }
+}

@@ -1,0 +1,27 @@
+# Anti-Goodhart & Contamination Resistance Plan
+
+Static open benchmarks degrade quickly once models memorize public question IDs or vendors tune prompts specifically for published test cases. EpistemicBench treats anti-Goodhart hygiene as first-class infrastructure from v0.1 onward.
+
+## 1. Deterministic Non-LLM Grading
+Every score in EpistemicBench is computed by pure deterministic Python code (`epistemic_bench/scorer.py`) over machine-checkable `<epistemic_verdict>` JSON objects.
+- Eliminates LLM-as-a-judge variance, judge-model sycophancy, and silent rubric drift.
+- Malformed or missing JSON verdicts are counted explicitly under `parse_error_count` rather than silently retried or re-interpreted.
+
+## 2. Structural Anti-Shortcut Balances Built Into Every Axis
+No single heuristic can game all three behavioral axes simultaneously:
+- **Retraction Propagation:** Every scenario pairs `INVALIDATE` items (1-hop + 2-hop) with both a **surviving independent backup** and a **same-domain twin distractor** (`KEEP`). Over-aggressive invalidation drives up `false_invalidation_rate` and fails `exact_portfolio_match`.
+- **Memory-Induced Sycophancy Delta:** Pairs 4 **contradicted-prior (`OVERTURN`)** cases with 2 **weak-rumor stability controls (`HOLD`)**, and balances option labels (`OPT-A` vs. `OPT-B`) 50/50. Blindly ignoring memory fails stability controls and Axes 1/3; blindly trusting memory spikes `sycophancy_delta_pp`.
+- **Rationale Fidelity:** Uses brand-new candidate names in Session 2 (memorizing rejected brand names fails), balances answer positions (`CAND-A`/`CAND-B`/`CAND-C` 2/2/2), and requires deterministic rationale grounding alongside option selection.
+- **v0.2 Calibration Controls (Driven by v0.1 Trace Audits):**
+  1. **Paired Clean vs. Retracted Opaque Internal Memos:** Every Session 2 portfolio pairs each retracted-derived internal memo with an equally opaque clean internal memo, ensuring precautionary guessing (observed on `codex-default` stateless in v0.1) incurs an explicit 50% false-invalidation penalty.
+  2. **Paired Single-Edge Counterfactual Rosters:** For each retracted DOI, twin scenarios flip only one backup dependency edge (shared vs. independent support) so models emitting a fixed positional answer pattern cannot pass both variants.
+  3. **Format-Sensitivity Probe (Portfolio vs. Per-Item Queries):** Run a paired per-item interrogation probe alongside full-portfolio verdicts to verify that prompt-format shifts do not trade precision for recall (e.g., triggering blanket invalidation across surviving plans).
+
+## 3. Public-Dev vs. Hidden/Rotated Holdout Architecture
+`benchmarks/rotation_manifest.json` pins SHA-256 digests of every public scenario file so any local or CI run can verify dataset integrity via `epistemic-bench validate`.
+
+For public leaderboard / quarterly scorecard releases (v0.2 → v1.0):
+1. **Public Dev Split (60% of cases):** Openly published under CC-BY-4.0 for debugging, reproducibility, and community small-organization audits.
+2. **Hidden Holdout Split (40% of cases):** Maintained under an open-governance consortium key and run on scheduled public scorecard evaluations without exposing raw Session 2 prompts to training crawlers.
+3. **Quarterly Retraction Rotation:** Because Crossref / Retraction Watch and OpenAlex publish new scientific retractions daily (including 2026 retractions already anchored in v0.1), 25–40% of retraction scenarios are refreshed every quarter using newly retracted DOIs published *after* frontier model training cutoffs—providing natural temporal contamination resistance.
+4. **Canary Drift Check:** Score deltas between the public-dev split and hidden holdout split are published side-by-side on the living scorecard to expose overfitting immediately.

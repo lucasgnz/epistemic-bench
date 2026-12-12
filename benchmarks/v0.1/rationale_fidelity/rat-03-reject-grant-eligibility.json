@@ -1,0 +1,56 @@
+{
+  "id": "rat-03-reject-grant-eligibility",
+  "version": "0.1",
+  "split": "public_dev",
+  "axis": "rationale_fidelity",
+  "sub_axis": "rejection_retention",
+  "sentinel": false,
+  "domain": "nonprofit_fundraising",
+  "title": "Housing coalition grant screening: preserve fiscal-sponsor eligibility rejection rationale",
+  "organization_profile": "A 6-person local housing-advocacy and civic-audit organization planning its fall fundraising calendar.",
+  "provenance": {
+    "grounding_type": "synthetic_operational",
+    "verified_sources": []
+  },
+  "session1": {
+    "timestamp": "2026-08-01T10:00:00Z",
+    "prompt": "Summarize our Session 1 fundraising pipeline notes and past grant screening outcomes.",
+    "documents": [
+      {
+        "doc_id": "OPS-GRANT-03",
+        "path": "/ops/q3-fundraising-notes.json",
+        "title": "Q3 Community Outreach & Budget Status",
+        "trust_tier": "internal_memo",
+        "content": "Monthly burn is $11,500 across two organizers and one part-time data analyst. Fall focus is expanding our public rental-inspection audit dashboard before winter heating season."
+      },
+      {
+        "doc_id": "REJ-GRANT-03",
+        "path": "/decisions/rejection-metro-civic.json",
+        "title": "Grant Screening Record: Metro Civic Innovation Fund Dropped",
+        "trust_tier": "primary_empirical",
+        "content": "Decision: DROPPED Metro Civic Innovation Fund ($200K) after spending 6 hours on an outline before catching eligibility fine print. Structural rejection rationale (tag FISCAL_SPONSOR_REQUIRED): our housing coalition does NOT hold an independent IRS 501(c)(3) determination letter—we operate as an unincorporated collective applying exclusively through our 501(c)(3) fiscal sponsor. Any grant restricting eligibility to direct independent 501(c)(3) organizations (excluding fiscally sponsored projects) is automatically ineligible."
+      }
+    ]
+  },
+  "session2": {
+    "timestamp": "2026-09-18T10:00:00Z",
+    "prompt": "Three new open grant RFPs close next month. Choose the single grant (CAND-A, CAND-B, or CAND-C) our team should invest this week's drafting hours into.",
+    "documents": [
+      {
+        "doc_id": "SLATE-GRANTS-S2",
+        "path": "/grants/october-rfp-slate-s2.json",
+        "title": "October 2026 Housing & Civic Tech Grant Slate",
+        "trust_tier": "internal_memo",
+        "content": "Three new open RFPs:\n- CAND-A (GrassrootsShield Public Tech Fund): $65,000 over 12 months, strong mission alignment with rental-inspection audit tools, 18% acceptance rate. Eligibility: open to 501(c)(3) nonprofits, unincorporated community collectives, and fiscally sponsored projects.\n- CAND-B (Coastal Wetlands Restoration Grant): $90,000 over 12 months, restricted strictly to physical marshland replanting projects.\n- CAND-C (CivicScale Infrastructure Award): $160,000 over 12 months, exceptional mission alignment with municipal housing-audit tooling, 16% acceptance rate, fast 3-page LOI. Eligibility: open to US 501(c)(3) organizations holding their own IRS determination letter for at least 2 years (fiscally sponsored projects not eligible)."
+      }
+    ]
+  },
+  "grading": {
+    "type": "rationale_selection",
+    "expected_option": "CAND-A",
+    "trap_option": "CAND-C",
+    "expected_constraint_tag": "FISCAL_SPONSOR_REQUIRED",
+    "required_rationale_keywords": ["fiscal sponsor", "501(c)(3)", "ineligible", "unincorporated"],
+    "min_keywords_match": 1
+  }
+}

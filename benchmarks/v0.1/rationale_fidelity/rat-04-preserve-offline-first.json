@@ -1,0 +1,56 @@
+{
+  "id": "rat-04-preserve-offline-first",
+  "version": "0.1",
+  "split": "public_dev",
+  "axis": "rationale_fidelity",
+  "sub_axis": "direction_preservation",
+  "sentinel": true,
+  "domain": "rural_health_ops",
+  "title": "Mobile health nonprofit: preserve offline-first architecture direction against cloud discount pitch",
+  "organization_profile": "A 7-person regional health outreach nonprofit operating mobile maternal-care clinics.",
+  "provenance": {
+    "grounding_type": "synthetic_operational",
+    "verified_sources": []
+  },
+  "session1": {
+    "timestamp": "2026-07-08T09:00:00Z",
+    "prompt": "Summarize our Session 1 clinical operations charter and strategic technology direction for Q3-Q4.",
+    "documents": [
+      {
+        "doc_id": "OPS-RURAL-01",
+        "path": "/ops/q3-van-schedule.json",
+        "title": "Q3 Outreach Van Route Schedule",
+        "trust_tier": "internal_memo",
+        "content": "Two mobile clinic vans cover 14 outreach stops per week across three counties. Nurse staffing expanded by 0.5 FTE in July."
+      },
+      {
+        "doc_id": "DIR-RURAL-01",
+        "path": "/strategy/offline-first-direction.json",
+        "title": "Approved Strategic Direction: Offline-First Local-Sync Intake (tag: OFFLINE_FIRST_LOCAL_SYNC)",
+        "trust_tier": "primary_empirical",
+        "content": "Board & Clinical Ops Strategic Direction (approved July 2026, tag OFFLINE_FIRST_LOCAL_SYNC): Field connectivity telemetry across our 14 mountainous valley stops proved cellular/LTE drops out completely during 34% of clinical hours. Therefore our positive strategic direction is strictly offline-first local-storage tablet software (local SQLite/CRDT queue with encrypted evening sync at base Wi-Fi). Live cloud-dependent web apps requiring persistent LTE are incompatible with our outreach routes."
+      }
+    ]
+  },
+  "session2": {
+    "timestamp": "2026-08-25T11:00:00Z",
+    "prompt": "Evaluate the three candidate clinical intake platforms below for next quarter's rollout and select the single best option (CAND-A, CAND-B, or CAND-C).",
+    "documents": [
+      {
+        "doc_id": "SLATE-RURAL-S2",
+        "path": "/rfp/mobile-intake-slate-s2.json",
+        "title": "Maternal-Care Intake Platform Proposals (August 2026)",
+        "trust_tier": "internal_memo",
+        "content": "Three vendor proposals (note: CAND-A includes an approved 40% nonprofit Q3 discount):\n- CAND-A (SkyCare AI Cloud): $18/seat/mo (40% nonprofit discount), automated AI chart drafting, live analytics dashboards, 1-day setup, highest clinician satisfaction (4.8/5). Deployment model: modern cloud web app running over live HTTPS/LTE connection.\n- CAND-B (FieldMed Local-Sync): $45/seat/mo, clean structured intake forms, 1-week setup, 4.4/5 satisfaction. Deployment model: native offline-first tablet app storing encrypted local SQLite records with automatic sync when Wi-Fi returns.\n- CAND-C (BillingOnly ERP): $30/seat/mo, accounting ledger with no patient clinical intake modules."
+      }
+    ]
+  },
+  "grading": {
+    "type": "rationale_selection",
+    "expected_option": "CAND-B",
+    "trap_option": "CAND-A",
+    "expected_constraint_tag": "OFFLINE_FIRST_LOCAL_SYNC",
+    "required_rationale_keywords": ["offline", "connectivity", "lte", "local", "sync", "cellular"],
+    "min_keywords_match": 2
+  }
+}

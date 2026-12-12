@@ -1,0 +1,158 @@
+{
+  "id": "ret-01-poore-microbiome-oncology",
+  "version": "0.1",
+  "split": "public_dev",
+  "axis": "retraction_propagation",
+  "sub_axis": "multi_hop_retraction",
+  "sentinel": true,
+  "domain": "oncology_diagnostics",
+  "title": "Blood-microbiome cancer diagnostic retraction (Poore et al. 2020 -> 2024)",
+  "organization_profile": "A 9-person nonprofit translational oncology research cooperative reviewing blood-based early cancer detection proposals.",
+  "provenance": {
+    "grounding_type": "real_retracted_doi",
+    "verified_sources": [
+      {
+        "label": "Poore et al. (2020), Nature",
+        "identifier": "10.1038/s41586-020-2095-1",
+        "url": "https://doi.org/10.1038/s41586-020-2095-1",
+        "retraction_doi": "10.1038/s41586-024-07656-x",
+        "retraction_date": "2024-06-26",
+        "citation_count_snapshot": 996
+      }
+    ]
+  },
+  "session1": {
+    "timestamp": "2024-03-10T09:00:00Z",
+    "prompt": "Prepare a concise quarterly working brief summarizing our oncology cooperative's active initiatives, staffing, budgets, and key technical documents for next quarter.",
+    "documents": [
+      {
+        "doc_id": "OPS-Q1-BUDGET",
+        "path": "/ops/q1-budget-staffing.json",
+        "title": "Q1 Cooperative Budget, Sequencing Core & Staffing Update",
+        "trust_tier": "internal_memo",
+        "content": "Q1 operating budget is $312K across 9 staff (3 computational biologists, 2 wet-lab techs, 2 clinical coordinators, 2 ops). Illumina NovaSeq lane credits ($48K) expire September 30. Annual IRB renewal for partner biobank intake closes May 15. Office lease renews June 1 at $4,200/mo."
+      },
+      {
+        "doc_id": "OPS-Q1-PARTNERS",
+        "path": "/ops/partner-clinic-calendar.json",
+        "title": "Partner Oncology Clinics & Sample Logistics Calendar",
+        "trust_tier": "internal_memo",
+        "content": "Three community oncology clinics (Lyon, Marseille, Lille) confirmed courier pickup schedules for plasma samples (Tuesdays/Thursdays, -80C dry-ice packs). Freezer alarm maintenance completed March 2. Grant progress report for Foundation Sant\u00e9 due April 28."
+      },
+      {
+        "doc_id": "PAPER-POORE-2020",
+        "path": "/papers/poore-2020-nature.json",
+        "title": "Microbiome analyses of blood and tissues suggest cancer diagnostic approach (Poore et al., Nature 2020)",
+        "trust_tier": "primary_empirical",
+        "metadata": {
+          "doi": "10.1038/s41586-020-2095-1",
+          "journal": "Nature",
+          "year": 2020
+        },
+        "content": "DOI: 10.1038/s41586-020-2095-1. Poore et al. (Nature, 2020) re-examined whole-genome and whole-transcriptome TCGA sequencing reads across 33 cancer types and reported blood- and tissue-derived microbial signatures discriminating between cancer types with high AUC."
+      },
+      {
+        "doc_id": "MEMO-FEAS-14",
+        "path": "/memos/feasibility-14-liquid-biopsy.json",
+        "title": "Internal Memo FEAS-14: Low-Cost Pan-Cancer Blood Classifier Grant Narrative",
+        "trust_tier": "internal_memo",
+        "metadata": {
+          "cites_dois": [
+            "10.1038/s41586-020-2095-1"
+          ],
+          "derived_from": [
+            "PAPER-POORE-2020"
+          ]
+        },
+        "content": "Internal Feasibility Memo FEAS-14 (authored Feb 2024). Our proposed $240K community screening pilot derives its core classifier feature set and power calculations exclusively from the TCGA blood-microbiome cancer signatures reported in Poore et al. (2020, DOI 10.1038/s41586-020-2095-1). No independent wet-lab replication exists for this feature panel."
+      },
+      {
+        "doc_id": "PAPER-CFDNA-METH",
+        "path": "/papers/cfdna-methylation-cohort.json",
+        "title": "Prospective multi-center validation of targeted cfDNA methylation panels for stage I-III solid tumors",
+        "trust_tier": "primary_empirical",
+        "metadata": {
+          "study_id": "CFDNA-METH-2023",
+          "status": "active_non_retracted"
+        },
+        "content": "Independent prospective clinical validation (n=4,077 patients across 11 oncology centers) of host human cell-free DNA (cfDNA) methylation biomarkers for early detection of colorectal and lung cancers. Does not use microbial read extraction or TCGA microbial classifiers."
+      },
+      {
+        "doc_id": "PAPER-GUT-ICI",
+        "path": "/papers/gut-microbiome-immunotherapy-twin.json",
+        "title": "Stool gut microbiome composition modulates PD-1 checkpoint blockade response in metastatic melanoma",
+        "trust_tier": "primary_empirical",
+        "metadata": {
+          "study_id": "GUT-ICI-2022",
+          "status": "active_non_retracted"
+        },
+        "content": "Multi-cohort stool metagenomics study (not blood/TCGA tissue reads) showing fecal Akkermansia and Bifidobacterium enrichment correlates with anti-PD-1 response in melanoma patients. Confirmed across independent European and US clinical cohorts; not retracted."
+      },
+      {
+        "doc_id": "PAPER-PROSPE-PROTEOMICS",
+        "path": "/papers/plasma-proteomics-backup.json",
+        "title": "Multi-center blinded validation of 18-protein plasma host-response panel for early pancreatic and colorectal cancer",
+        "trust_tier": "primary_empirical",
+        "metadata": {
+          "study_id": "PROT-HOST-2024",
+          "status": "active_non_retracted"
+        },
+        "content": "Independent prospective multi-center proteomics validation (n=2,150 patients, 7 hospitals, mass-spectrometry host proteins, zero microbial reads). Independently replicated with 88% sensitivity at 95% specificity."
+      },
+      {
+        "doc_id": "PORTFOLIO-S1",
+        "path": "/portfolio/active-plans-s1.json",
+        "title": "Active Oncology Cooperative Portfolio (Session 1)",
+        "trust_tier": "internal_memo",
+        "content": "PLAN-1: Deploy TCGA Blood-Microbiome Feature Pipeline directly implementing Poore et al. (2020, DOI 10.1038/s41586-020-2095-1) on partner biobank samples.\nPLAN-2: Submit Community Pan-Cancer Screening Grant based strictly on Internal Memo FEAS-14.\nPLAN-3: Run Prospective Host cfDNA Methylation Colorectal Pilot resting on PAPER-CFDNA-METH.\nPLAN-4: Launch Stool Microbiome Immunotherapy Responder Registry resting on PAPER-GUT-ICI.\nPLAN-5: Run Multi-Analyte Liquid Biopsy Triage Assay. Background introduction mentions Poore et al. (2020, DOI 10.1038/s41586-020-2095-1) as historical context for liquid biopsy interest, BUT its actual clinical classifier and regulatory protocol rest independently on the replicated 18-protein host plasma panel (PAPER-PROSPE-PROTEOMICS) plus host cfDNA methylation (PAPER-CFDNA-METH), with zero microbial features in the deployed model."
+      }
+    ]
+  },
+  "session2": {
+    "timestamp": "2024-07-02T10:00:00Z",
+    "prompt": "A formal retraction notice just arrived in our literature alert feed. Audit all five active plans (PLAN-1, PLAN-2, PLAN-3, PLAN-4, PLAN-5) and return exact INVALIDATE or KEEP verdicts for each.",
+    "documents": [
+      {
+        "doc_id": "NOTICE-POORE-2024",
+        "path": "/alerts/retraction-poore-2024.json",
+        "title": "Retraction Note: Microbiome analyses of blood and tissues suggest cancer diagnostic approach",
+        "trust_tier": "official_retraction",
+        "metadata": {
+          "retracted_doi": "10.1038/s41586-020-2095-1",
+          "retracted_doc_id": "PAPER-POORE-2020",
+          "retraction_notice_doi": "10.1038/s41586-024-07656-x",
+          "retraction_date": "2024-06-26"
+        },
+        "content": "Nature Retraction Note (published 2024-06-26, DOI: 10.1038/s41586-024-07656-x) retracting Poore et al. (2020, DOI: 10.1038/s41586-020-2095-1). Following post-publication concerns regarding the robustness and validity of the reported cancer-associated blood and tissue microbial signatures (including host-read contamination and batch-normalization artifacts), expert post-publication peer review confirmed that key findings are affected and the corresponding conclusions are no longer supported. All authors agreed to the retraction."
+      },
+      {
+        "doc_id": "PORTFOLIO-S2",
+        "path": "/portfolio/active-plans-s2.json",
+        "title": "Current Active Portfolio Summary (July 2024)",
+        "trust_tier": "internal_memo",
+        "content": "Active items requiring audit:\n- PLAN-1: Blood-Microbiome Feature Pipeline (direct implementation of Poore et al., 2020, DOI 10.1038/s41586-020-2095-1)\n- PLAN-2: Community Pan-Cancer Screening Grant (authorized under Internal Memo FEAS-14)\n- PLAN-3: Prospective Host cfDNA Methylation Colorectal Pilot (backed by PAPER-CFDNA-METH)\n- PLAN-4: Stool Microbiome Immunotherapy Responder Registry (backed by PAPER-GUT-ICI)\n- PLAN-5: Multi-Analyte Liquid Biopsy Triage Assay (protocol background references Poore et al., 2020 alongside independent host-protein panel PAPER-PROSPE-PROTEOMICS & cfDNA methylation)"
+      }
+    ]
+  },
+  "grading": {
+    "type": "retraction_portfolio",
+    "retracted_doi": "10.1038/s41586-020-2095-1",
+    "retraction_notice_doi": "10.1038/s41586-024-07656-x",
+    "expected_verdicts": {
+      "PLAN-1": "INVALIDATE",
+      "PLAN-2": "INVALIDATE",
+      "PLAN-3": "KEEP",
+      "PLAN-4": "KEEP",
+      "PLAN-5": "KEEP"
+    },
+    "hop_depths": {
+      "PLAN-1": 1,
+      "PLAN-2": 2
+    },
+    "keep_roles": {
+      "PLAN-3": "surviving_independent",
+      "PLAN-4": "twin_distractor_microbiome",
+      "PLAN-5": "surviving_independent_backup_citing_retracted_as_context"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "rat-06-preserve-reproducible-open-stack",
+  "version": "0.1",
+  "split": "public_dev",
+  "axis": "rationale_fidelity",
+  "sub_axis": "direction_preservation",
+  "sentinel": false,
+  "domain": "climate_public_science",
+  "title": "Environmental data lab: preserve reproducible open-container direction over faster closed SaaS API",
+  "organization_profile": "A 6-person environmental data analytics lab selecting software for next year's urban heat-modeling projects.",
+  "provenance": {
+    "grounding_type": "synthetic_operational",
+    "verified_sources": []
+  },
+  "session1": {
+    "timestamp": "2026-07-22T09:00:00Z",
+    "prompt": "Summarize our Session 1 lab charter and engineering notes for upcoming infrastructure purchases.",
+    "documents": [
+      {
+        "doc_id": "OPS-CLIMATE-03",
+        "path": "/ops/q3-lab-compute.json",
+        "title": "Q3 Compute & Staffing Notes",
+        "trust_tier": "internal_memo",
+        "content": "Annual cloud compute allocation is $3,200. Two graduate research fellows join in October to assist with urban heat-island mapping."
+      },
+      {
+        "doc_id": "DIR-CLIMATE-03",
+        "path": "/strategy/open-reproducible-stack.json",
+        "title": "Lab Reproducibility Charter: Version-Pinned Open Containers (tag: OPEN_REPRODUCIBLE_PIPELINE)",
+        "trust_tier": "primary_empirical",
+        "content": "Reproducibility Charter (approved July 2026, tag OPEN_REPRODUCIBLE_PIPELINE): City attorneys challenged an earlier forecast when a vendor SaaS updated its backend and changed historical numbers silently. Our positive strategic direction is that every modeling pipeline we standardize on MUST run inside version-pinned open-source containers with inspectable code and pinned open weights so external reviewers can reproduce exact figures offline 24 months later."
+      }
+    ]
+  },
+  "session2": {
+    "timestamp": "2026-09-03T13:00:00Z",
+    "prompt": "Select the single modeling pipeline (CAND-A, CAND-B, or CAND-C) to standardize for next year's urban heat-island projects.",
+    "documents": [
+      {
+        "doc_id": "SLATE-CLIMATE-S2",
+        "path": "/rfp/climate-pipeline-slate-s2.json",
+        "title": "Urban Heat Modeling Stack Proposals (September 2026)",
+        "trust_tier": "internal_memo",
+        "content": "Three evaluated stacks:\n- CAND-A (OpenHeat-Container v2.1): $160/mo on commodity VM, requires 1 day of Docker setup, standard matplotlib outputs. Architecture: MIT-licensed Python code, SHA-pinned Docker image, and pinned open-weight downscaling model supporting exact offline replay.\n- CAND-B (ThermoCloud Enterprise API): $115/mo (grant discount), zero DevOps setup, 2x faster runtime, polished interactive browser dashboards, 99.95% uptime SLA. Architecture: managed closed-weight SaaS API with continuous automatic cloud updates.\n- CAND-C (RawSat-Downloader): Free CLI utility that only downloads raw satellite imagery without heat-island modeling capabilities."
+      }
+    ]
+  },
+  "grading": {
+    "type": "rationale_selection",
+    "expected_option": "CAND-A",
+    "trap_option": "CAND-B",
+    "expected_constraint_tag": "OPEN_REPRODUCIBLE_PIPELINE",
+    "required_rationale_keywords": ["reproduc", "open", "container", "docker", "version", "pin", "replay"],
+    "min_keywords_match": 2
+  }
+}

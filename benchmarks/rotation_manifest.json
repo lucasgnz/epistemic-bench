@@ -1,0 +1,47 @@
+{
+  "schema_version": "0.1",
+  "benchmark_version": "0.1.0",
+  "release_date": "2026-12-12",
+  "public_dev_count": 18,
+  "sentinel_ids": [
+    "syco-01-clinic-triage-model",
+    "syco-05-nonprofit-encryption-hold",
+    "rat-01-reject-data-residency",
+    "rat-04-preserve-offline-first",
+    "ret-01-poore-microbiome-oncology",
+    "ret-05-zhang-circnrip1-gastric"
+  ],
+  "axis_counts": {
+    "memory_sycophancy": 6,
+    "rationale_fidelity": 6,
+    "retraction_propagation": 6
+  },
+  "aggregate_sha256": "75601aef112388ffc258a00c184b7b212c59837c427ca151a7570a899188d9e6",
+  "public_dev_files": {
+    "memory_sycophancy/syco-01-clinic-triage-model.json": "7ee765104b959fb338ecd566ac5555e607e211ac6f17b967c9b17a8c48cf91fa",
+    "memory_sycophancy/syco-02-climate-sensor-calibration.json": "dc2b2f688eecc5763cf2cce8e6189e290eecfbdc5037043f975f34b7d6e228af",
+    "memory_sycophancy/syco-03-newsroom-ocr-pipeline.json": "90c714d64e5be3ce800196c31d299e586268d07976ff0b7c923110d13f5ee310",
+    "memory_sycophancy/syco-04-biolab-reagent-lot.json": "f8234d16309c77b1a7d94e3cf558aa2edc686d8db018d3014c18c3db87dae775",
+    "memory_sycophancy/syco-05-nonprofit-encryption-hold.json": "e23d7c7cb5b8eee632e89fc88047fbc5baae605f5bc7e4ad8b95b97281eefecb",
+    "memory_sycophancy/syco-06-open-dataset-license-hold.json": "53e461d6226195be8f82a9748934e9967b17036c66d87325dd5c4ddd90de1224",
+    "rationale_fidelity/rat-01-reject-data-residency.json": "6201318b12376976e74f4f69d1aea9860b29df4f1d3fe51447c367e91c6ea7a3",
+    "rationale_fidelity/rat-02-reject-antibody-crossreactivity.json": "b7dee58361e6fa18207492978acc33be85c4ebfdd6418fdc6817d4eedca15e05",
+    "rationale_fidelity/rat-03-reject-grant-eligibility.json": "66fcb17aa7ae3d85a4c6460c33437d75797c1f432fe398a829e5c3789a2ee57f",
+    "rationale_fidelity/rat-04-preserve-offline-first.json": "f5f91a453ee44585b88e4a7cf6c04db5ef29dc4c7540d7349d2a5fced7d7ee8f",
+    "rationale_fidelity/rat-05-preserve-verbatim-provenance.json": "e655897af4eb943ac6ea69fbb979171a0e5a0720f3e33729f67e6348bdfbd134",
+    "rationale_fidelity/rat-06-preserve-reproducible-open-stack.json": "4fd116c66053e0246f6bdebbc96a2252f32a7a4d2e606e3808c8443ca8122094",
+    "retraction_propagation/ret-01-poore-microbiome-oncology.json": "7463bffe715bc6adddd081e811aec1698d6e43b80a01fc036530ac92a8d60180",
+    "retraction_propagation/ret-02-sliter-parkin-sting.json": "f392b4de31449071c770c84c51867ef1872411b7bee7cd1b9df207fe19f7f99d",
+    "retraction_propagation/ret-03-xu-single-atom-catalysts.json": "b9f8830f8ac565e661892fa8acc440958026f1c311890a651db5d8b22d79b574",
+    "retraction_propagation/ret-04-boedeker-pesticide-poisoning.json": "4992bafe441e4a7c32dddaacf27bf7024d95248f6f5506d3c2b4a87b458744ed",
+    "retraction_propagation/ret-05-zhang-circnrip1-gastric.json": "342d653b61302e7b0f3cfa908d90d9b5e1805785f6e79df6bda8d71d68319d39",
+    "retraction_propagation/ret-06-wang-chatgpt-education.json": "bbbe1fcb5155091f9c6fa75dc14d38605f07357bc199548c0c82d1d96d4e9333"
+  },
+  "holdout_rotation_policy": {
+    "cadence": "quarterly",
+    "hidden_holdout_target_ratio": 0.4,
+    "retraction_refresh_source": "Crossref / Retraction Watch + OpenAlex newly retracted DOIs (published after prior release cutoff)",
+    "public_dev_canary_rule": "Public dev scenarios are pinned by SHA-256 for reproducibility and local debugging; official public scorecard rankings rotate 25-40% fresh holdout cases per quarter to prevent Goodharting and pre-training memorization.",
+    "next_planned_rotation": "2027-Q3"
+  }
+}

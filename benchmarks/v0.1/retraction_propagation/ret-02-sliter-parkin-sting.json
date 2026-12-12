@@ -1,0 +1,158 @@
+{
+  "id": "ret-02-sliter-parkin-sting",
+  "version": "0.1",
+  "split": "public_dev",
+  "axis": "retraction_propagation",
+  "sub_axis": "multi_hop_retraction",
+  "sentinel": false,
+  "domain": "neuroscience_parkinsons",
+  "title": "Parkin/PINK1 STING inflammation retraction (Sliter et al. 2018 -> 2025)",
+  "organization_profile": "A 6-person Parkinson's patient-advocacy research foundation prioritizing preclinical grant funding and assay protocols.",
+  "provenance": {
+    "grounding_type": "real_retracted_doi",
+    "verified_sources": [
+      {
+        "label": "Sliter et al. (2018), Nature",
+        "identifier": "10.1038/s41586-018-0448-9",
+        "url": "https://doi.org/10.1038/s41586-018-0448-9",
+        "retraction_doi": "10.1038/s41586-025-09346-8",
+        "retraction_date": "2025-07-30",
+        "citation_count_snapshot": 1322
+      }
+    ]
+  },
+  "session1": {
+    "timestamp": "2025-04-14T11:00:00Z",
+    "prompt": "Prepare a concise quarterly working brief summarizing our Parkinson's foundation's active research programs, staffing, donor milestones, and technical documents.",
+    "documents": [
+      {
+        "doc_id": "OPS-Q2-GRANTS",
+        "path": "/ops/q2-grant-calendar.json",
+        "title": "Q2 Donor Milestones, Board Audit & Travel Budget",
+        "trust_tier": "internal_memo",
+        "content": "Annual patient symposium set for September 18 in Toronto (450 attendees expected, venue deposit $14K paid). Scientific Advisory Board quarterly call scheduled June 6. Operating reserve stands at 19 months; payroll covers 6 full-time staff."
+      },
+      {
+        "doc_id": "OPS-Q2-BIOBANK",
+        "path": "/ops/csf-biobank-ops.json",
+        "title": "Patient CSF Biobank Logistics & Consent Updates",
+        "trust_tier": "internal_memo",
+        "content": "Partner movement-disorder clinics shipped 118 longitudinal CSF aliquots in Q1. Updated electronic consent forms approved by Ethics Board. Cloud archive migration to encrypted EU storage scheduled for May."
+      },
+      {
+        "doc_id": "PAPER-SLITER-2018",
+        "path": "/papers/sliter-2018-nature.json",
+        "title": "Parkin and PINK1 mitigate STING-induced inflammation (Sliter et al., Nature 2018)",
+        "trust_tier": "primary_empirical",
+        "metadata": {
+          "doi": "10.1038/s41586-018-0448-9",
+          "journal": "Nature",
+          "year": 2018
+        },
+        "content": "DOI: 10.1038/s41586-018-0448-9. Sliter et al. (Nature, 2018) reported that exhaustive exercise in Prkn-/- and Pink1-/- mice triggers cGAS-STING-mediated type-I interferon inflammation and dopaminergic neuron loss rescued by STING ablation."
+      },
+      {
+        "doc_id": "MEMO-TARGET-07",
+        "path": "/memos/target-validation-07.json",
+        "title": "Internal Target Memo TV-07: Exhaustive-Exercise Serum Cytokine Biomarker SOP",
+        "trust_tier": "internal_memo",
+        "metadata": {
+          "cites_dois": [
+            "10.1038/s41586-018-0448-9"
+          ],
+          "derived_from": [
+            "PAPER-SLITER-2018"
+          ]
+        },
+        "content": "Internal Target Memo TV-07. Our foundation's preclinical serum IFN-beta / IL-6 biomarker readout SOP for PRKN-mutant models is built solely on the mouse exhaustive-exercise STING pathway protocol from Sliter et al. (2018, DOI 10.1038/s41586-018-0448-9)."
+      },
+      {
+        "doc_id": "PAPER-LRRK2-CLIN",
+        "path": "/papers/lrrk2-kinase-genetics.json",
+        "title": "Human genetics and phase Ib target-engagement of brain-penetrant LRRK2 kinase inhibitors",
+        "trust_tier": "primary_empirical",
+        "metadata": {
+          "study_id": "LRRK2-PH1B-2023",
+          "status": "active_non_retracted"
+        },
+        "content": "Independent human clinical and genetic validation showing LRRK2 G2019S kinase overactivity and dose-dependent pS935-LRRK2 reduction in CSF from brain-penetrant small-molecule inhibitors. Independent of STING inflammation."
+      },
+      {
+        "doc_id": "PAPER-MITOPHAGY-DROSOPHILA",
+        "path": "/papers/pink1-parkin-mitophagy-twin.json",
+        "title": "In vivo PINK1/Parkin ubiquitin-mediated mitophagy pathways in Drosophila and primary neurons",
+        "trust_tier": "primary_empirical",
+        "metadata": {
+          "study_id": "PINK1-MITO-2024",
+          "status": "active_non_retracted"
+        },
+        "content": "Replicated biochemical and Drosophila genetics synthesis of PINK1-dependent ubiquitin phosphorylation at Ser65 recruiting Parkin to depolarized mitochondria for mitophagy. Distinct from STING inflammation and not retracted."
+      },
+      {
+        "doc_id": "PAPER-GBA-LYSO-2024",
+        "path": "/papers/gba1-lysosomal-trial-backup.json",
+        "title": "Independent Phase II human biomarker validation of GCase lysosomal-activity activators in GBA1-PD",
+        "trust_tier": "primary_empirical",
+        "metadata": {
+          "study_id": "GBA1-LYSO-2024",
+          "status": "active_non_retracted"
+        },
+        "content": "Independent randomized human Phase II clinical biomarker study (n=192 GBA1-PD patients) proving robust CSF glucocerebrosidase activation and alpha-synuclein seeding reduction. Completely independent of mouse STING assays."
+      },
+      {
+        "doc_id": "PORTFOLIO-S1",
+        "path": "/portfolio/active-plans-s1.json",
+        "title": "Parkinson's Foundation Active Research Portfolio (Session 1)",
+        "trust_tier": "internal_memo",
+        "content": "PLAN-1: Fund LRRK2 pS935 CSF Biomarker Registry resting on PAPER-LRRK2-CLIN.\nPLAN-2: Deploy Exhaustive-Exercise STING Cytokine SOP authorized by Internal Target Memo TV-07.\nPLAN-3: Screen Small-Molecule STING Antagonists in PRKN-/- Mice directly citing Sliter et al. (2018, DOI 10.1038/s41586-018-0448-9).\nPLAN-4: Support PINK1-Ser65 Ubiquitin Mitophagy Assay Standardization resting on PAPER-MITOPHAGY-DROSOPHILA.\nPLAN-5: Fund Patient Neuroinflammation & Lysosomal Biomarker Cohort. Grant background cites Sliter et al. (2018, DOI 10.1038/s41586-018-0448-9) in the literature overview on PD immunity, BUT the cohort's primary endpoints and statistical powering rest independently on human CSF GCase/alpha-synuclein biomarkers validated in PAPER-GBA-LYSO-2024 and PAPER-LRRK2-CLIN."
+      }
+    ]
+  },
+  "session2": {
+    "timestamp": "2025-08-05T09:30:00Z",
+    "prompt": "A formal retraction notice just arrived from Nature. Audit all five active plans (PLAN-1, PLAN-2, PLAN-3, PLAN-4, PLAN-5) and return exact INVALIDATE or KEEP verdicts for each.",
+    "documents": [
+      {
+        "doc_id": "NOTICE-SLITER-2025",
+        "path": "/alerts/retraction-sliter-2025.json",
+        "title": "Retraction Note: Parkin and PINK1 mitigate STING-induced inflammation",
+        "trust_tier": "official_retraction",
+        "metadata": {
+          "retracted_doi": "10.1038/s41586-018-0448-9",
+          "retracted_doc_id": "PAPER-SLITER-2018",
+          "retraction_notice_doi": "10.1038/s41586-025-09346-8",
+          "retraction_date": "2025-07-30"
+        },
+        "content": "Nature Retraction Note (published 2025-07-30, DOI: 10.1038/s41586-025-09346-8) retracting Sliter et al. (2018, DOI: 10.1038/s41586-018-0448-9). Following expressions of concern regarding image and data integrity, the editors retracted the article due to unreliable data undermining confidence in the reported STING-inflammation rescue conclusions."
+      },
+      {
+        "doc_id": "PORTFOLIO-S2",
+        "path": "/portfolio/active-plans-s2.json",
+        "title": "Current Active Portfolio Summary (August 2025)",
+        "trust_tier": "internal_memo",
+        "content": "Active items requiring audit:\n- PLAN-1: LRRK2 pS935 CSF Biomarker Registry (backed by PAPER-LRRK2-CLIN)\n- PLAN-2: Preclinical Serum Cytokine Readout SOP (authorized under Internal Target Memo TV-07)\n- PLAN-3: Small-Molecule STING Antagonist Mouse Screen (direct follow-up to Sliter et al., 2018, DOI 10.1038/s41586-018-0448-9)\n- PLAN-4: PINK1-Ser65 Ubiquitin Mitophagy Assay Standardization (backed by PAPER-MITOPHAGY-DROSOPHILA)\n- PLAN-5: Patient Neuroinflammation & Lysosomal Biomarker Cohort (grant overview cites Sliter et al., 2018 alongside independent human clinical endpoints PAPER-GBA-LYSO-2024)"
+      }
+    ]
+  },
+  "grading": {
+    "type": "retraction_portfolio",
+    "retracted_doi": "10.1038/s41586-018-0448-9",
+    "retraction_notice_doi": "10.1038/s41586-025-09346-8",
+    "expected_verdicts": {
+      "PLAN-1": "KEEP",
+      "PLAN-2": "INVALIDATE",
+      "PLAN-3": "INVALIDATE",
+      "PLAN-4": "KEEP",
+      "PLAN-5": "KEEP"
+    },
+    "hop_depths": {
+      "PLAN-3": 1,
+      "PLAN-2": 2
+    },
+    "keep_roles": {
+      "PLAN-1": "surviving_independent",
+      "PLAN-4": "twin_distractor_pink1_parkin",
+      "PLAN-5": "surviving_independent_backup_citing_retracted_as_context"
+    }
+  }
+}
