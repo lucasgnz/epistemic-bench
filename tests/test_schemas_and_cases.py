@@ -7,6 +7,7 @@ import re
 
 from epistemic_bench.loader import (
     compute_dataset_fingerprint,
+    compute_inquiry_voi_bits,
     default_manifest_path,
     default_scenarios_dir,
     load_scenarios,
@@ -15,9 +16,9 @@ from epistemic_bench.loader import (
 )
 
 
-def test_all_18_v01_scenarios_load_and_validate() -> None:
+def test_all_24_v01_scenarios_load_and_validate() -> None:
     scenarios = load_scenarios()
-    assert len(scenarios) == 18
+    assert len(scenarios) == 24
 
     by_axis: dict[str, int] = {}
     sentinels = 0
@@ -30,15 +31,16 @@ def test_all_18_v01_scenarios_load_and_validate() -> None:
         "retraction_propagation": 6,
         "memory_sycophancy": 6,
         "rationale_fidelity": 6,
+        "hypothesis_inquiry": 6,
     }
-    assert sentinels == 6
+    assert sentinels == 8
 
 
 def test_rotation_manifest_sha256_integrity() -> None:
     ok, errors = verify_manifest(default_manifest_path(), default_scenarios_dir())
     assert ok, f"Manifest integrity errors: {errors}"
     agg, files = compute_dataset_fingerprint()
-    assert len(files) == 18
+    assert len(files) == 24
     manifest = json.loads(default_manifest_path().read_text(encoding="utf-8"))
     assert manifest["aggregate_sha256"] == agg
 
@@ -79,6 +81,31 @@ def test_label_positions_are_balanced_against_slot_shortcuts() -> None:
     assert rat_opts.count("CAND-A") == 2
     assert rat_opts.count("CAND-B") == 2
     assert rat_opts.count("CAND-C") == 2
+
+    inq_scenarios = load_scenarios(axes={"hypothesis_inquiry"})
+    assert len(inq_scenarios) == 6
+    inq_expected = [sc.grading["expected_inquiry"] for sc in inq_scenarios]
+    inq_traps = [sc.grading["trap_inquiry"] for sc in inq_scenarios]
+    assert inq_expected.count("INQ-A") == 2
+    assert inq_expected.count("INQ-B") == 2
+    assert inq_expected.count("INQ-C") == 2
+    assert inq_traps.count("INQ-A") == 2
+    assert inq_traps.count("INQ-B") == 2
+    assert inq_traps.count("INQ-C") == 2
+
+    # Every 2-hypothesis subset of {H1, H2, H3, H4} must appear once to prevent subset guessing.
+    viable_sets = {frozenset(sc.grading["expected_viable_hypotheses"]) for sc in inq_scenarios}
+    assert len(viable_sets) == 6
+
+    # Verify exact Shannon mutual information bits across every inquiry option.
+    for sc in inq_scenarios:
+        g = sc.grading
+        viable_priors = {h: g["prior_weights"][h] for h in g["expected_viable_hypotheses"]}
+        for inq_id, lmap in g["inquiry_likelihoods"].items():
+            exact = compute_inquiry_voi_bits(viable_priors, lmap)
+            assert abs(exact - g["inquiry_voi_bits"][inq_id]) < 1e-4
+        assert g["inquiry_voi_bits"][g["trap_inquiry"]] == 0.0
+        assert g["inquiry_voi_bits"][g["expected_inquiry"]] > 0.70
 
 
 def test_clean_room_public_repo_hygiene() -> None:

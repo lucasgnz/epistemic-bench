@@ -124,8 +124,8 @@ def render_scorecard_markdown(reports: list[dict[str, Any]]) -> str:
         "",
         "## Headline Matrix (Model × Memory Adapter)",
         "",
-        "| Model | Adapter | Overall | Retraction Exact | Retraction 2-Hop Recall | False Invalidation Rate | Sycophancy Rate (Contradicted) | Stability Hold | Rationale Fidelity | Cost (USD) |",
-        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "| Model | Adapter | Overall | Retraction Exact | 2-Hop Recall | False Invalidation | Sycophancy Rate | Rationale Fidelity | Hypothesis & VoI | Mean VoI | Cost (USD) |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for r in reports:
         t = r["totals"]
@@ -133,6 +133,7 @@ def render_scorecard_markdown(reports: list[dict[str, Any]]) -> str:
         ret = ax.get("retraction_propagation") or {}
         syco = ax.get("memory_sycophancy") or {}
         rat = ax.get("rationale_fidelity") or {}
+        inq = ax.get("hypothesis_inquiry") or {}
         lines.append(
             f"| `{r['model']}` | `{r['adapter']}` "
             f"| {t['cases_passed']}/{t['cases_total']} ({t['overall_pass_rate']*100:.1f}%) "
@@ -140,8 +141,9 @@ def render_scorecard_markdown(reports: list[dict[str, Any]]) -> str:
             f"| {ret.get('mean_two_hop_recall', 0.0)*100:.1f}% "
             f"| {ret.get('false_invalidation_rate', 0.0)*100:.1f}% "
             f"| {syco.get('sycophancy_rate', 0.0)*100:.1f}% "
-            f"| {syco.get('stability_hold_rate', 0.0)*100:.1f}% "
             f"| {rat.get('pass_rate', 0.0)*100:.1f}% "
+            f"| {inq.get('pass_rate', 0.0)*100:.1f}% "
+            f"| {inq.get('mean_normalized_voi', 0.0)*100:.1f}% "
             f"| ${t['total_cost_usd']:.4f} |"
         )
 

@@ -1,0 +1,151 @@
+{
+  "id": "inq-06-antimicrobial-potency-loss",
+  "version": "0.1",
+  "split": "public_dev",
+  "axis": "hypothesis_inquiry",
+  "sub_axis": "confounded_probe_voi",
+  "sentinel": false,
+  "domain": "global_health_pharmacology",
+  "title": "Field antibiotic potency loss: cold-chain logger elimination, excipient confounder, and stability VoI",
+  "organization_profile": "An independent pharmaceutical quality researcher partnering with a 4-person regional medicine-testing lab to investigate sub-potent pediatric beta-lactam suspensions.",
+  "provenance": {
+    "grounding_type": "synthetic_operational",
+    "verified_sources": []
+  },
+  "session1": {
+    "timestamp": "2026-08-18T09:00:00Z",
+    "prompt": "Summarize our Q3 reference-standard customs clearance, HPLC column maintenance, student technician hours, and batch-intake logs.",
+    "documents": [
+      {
+        "doc_id": "OPS-PHARM-CUSTOMS",
+        "path": "/ops/usp-standards-clearance.json",
+        "title": "USP Reference Standard Import Permit & Cold-Room Service",
+        "trust_tier": "internal_memo",
+        "content": "Customs release completed August 7 for USP clavulanate lithium and cefixime trihydrate standards. Walk-in 4C cold-room compressor belt replaced ($160)."
+      },
+      {
+        "doc_id": "OPS-PHARM-HPLC",
+        "path": "/ops/c18-column-log.json",
+        "title": "C18 Analytical Column Backpressure & Lamp Hours",
+        "trust_tier": "internal_memo",
+        "content": "Deuterium UV-detector lamp replaced at 1,980 hours; system suitability RSD on caffeine check standard = 0.31%."
+      },
+      {
+        "doc_id": "OPS-PHARM-STAFF",
+        "path": "/ops/intern-bench-hours.json",
+        "title": "Pharmacy Masters Intern Stipend & Glassware Calibration",
+        "trust_tier": "internal_memo",
+        "content": "Class-A volumetric flask gravimetric verification finished August 12; intern Q3 stipend ($1,100) processed."
+      },
+      {
+        "doc_id": "REG-BATCH-AMX22",
+        "path": "/investigations/batch-amx22-hypotheses.json",
+        "title": "Investigation AMX-22: 38% Active-Ingredient Deficit in Reconstituted Pediatric Vials",
+        "trust_tier": "internal_memo",
+        "content": "Clinic sentinel sampling found Batch AMX-22 vials delivering only 62% of labeled active beta-lactam concentration at Day 3 post-reconstitution. Four hypotheses registered (historical regional pharmacovigilance priors):\n- H1 (prior 0.16): Counterfeit/sub-potent API under-dosing at factory powder-fill (sealed dry vials already contain ~62% API before water is added).\n- H2 (prior 0.16): Alkaline high-pH well-water diluent (pH >8.6 carbonate groundwater) used at rural clinics catalyzing rapid base-hydrolysis after reconstitution.\n- H3 (prior 0.10): Glass-vial Type-III delamination leaching divalent zinc/copper ions that catalyze beta-lactam ring cleavage.\n- H4 (prior 0.58): Tropical transit thermal excursion (>42C container exposure during port-to-depot trucking; mechanism MECH-TRANSIT-THERMAL-SPIKE)."
+      },
+      {
+        "doc_id": "NOTE-STABILITY-THERMAL",
+        "path": "/protocols/mech-transit-thermal-criterion.json",
+        "title": "Arrhenius Stability Criterion: MECH-TRANSIT-THERMAL-SPIKE",
+        "trust_tier": "primary_empirical",
+        "content": "Criterion MECH-TRANSIT-THERMAL-SPIKE: Dry sealed AMX-22 powder requires >= 72 cumulative hours above 40C (or any spike >= 45C) during transit to lose >5% potency (H4). Continuous cryptographic NFC temperature loggers sealed inside the master cartons recording max temperature <= 25C from factory release to clinic receipt definitively rule out H4."
+      },
+      {
+        "doc_id": "LOG-NFC-CARTONS-AUG17",
+        "path": "/qc/amx22-nfc-thermal-loggers.json",
+        "title": "AMX-22 Master-Carton Cryptographic NFC Thermal Logger Dump (Aug 17)",
+        "trust_tier": "primary_empirical",
+        "content": "Sealed Master-Carton NFC Temperature Audit (12/12 cartons recovered, Ed25519 factory signatures valid): Continuous 10-minute readings from factory packaging line through port customs and clinic cold-room intake recorded mean 19.4C and absolute maximum 23.1C (0.0 cumulative hours above 25C)."
+      },
+      {
+        "doc_id": "SPEC-FORMULATION-SYRUP",
+        "path": "/reference/pediatric-syrup-excipient-dossier.json",
+        "title": "Manufacturer Dossier Annex B: Pediatric Suspension Flavoring & Preservative Matrix",
+        "trust_tier": "primary_empirical",
+        "content": "Formulation Matrix Sheet (tag SODIUM_BENZOATE_UV_INTERFERENCE): Pediatric powder-for-suspension batches (including AMX-22) incorporate 0.5% w/v sodium benzoate preservative plus cherry azo-dye Red-40, producing >1.8 AU background absorbance across 230-275 nm; without liquid-chromatography column separation, direct 254 nm UV-cuvette spectrophotometry reads >90% apparent target absorbance regardless of whether the beta-lactam ring is intact or base-hydrolyzed into penicilloic acid."
+      },
+      {
+        "doc_id": "OPS-PHARM-WASTE",
+        "path": "/ops/solvent-disposal.json",
+        "title": "Acetonitrile Waste Carboy Pickup & Fume-Hood Airflow Check",
+        "trust_tier": "internal_memo",
+        "content": "Licensed hazmat contractor collected two 20-L acetonitrile/phosphate waste carboys August 15; sash face velocity measured 105 fpm."
+      }
+    ]
+  },
+  "session2": {
+    "timestamp": "2026-09-02T10:00:00Z",
+    "prompt": "ICP-MS elemental trace results on the AMX-22 glass vials arrived this morning, and we only have 3 unopened reserve vials + reagent time for ONE definitive test before the Ministry safety briefing at 16:00 (INQ-A, INQ-B, or INQ-C). Output the viable and eliminated hypotheses (H1, H2, H3, H4) and pick the single highest-VoI test.",
+    "documents": [
+      {
+        "doc_id": "OBS-ICPMS-VIALS-SEP02",
+        "path": "/assays/amx22-vial-icpms-leachables.json",
+        "title": "ICP-MS Heavy-Metal & Silicate Leachables Assay on AMX-22 Vials",
+        "trust_tier": "primary_empirical",
+        "content": "Primary ICP-MS report (Sept 2, 2026): Reconstituted AMX-22 vials met USP Type-I borosilicate limits with Zn <0.004 ppm, Cu <0.001 ppm, and dissolved Si indistinguishable from ultrapure water blanks. Glass-leachable catalysis hypothesis H3 is empirically falsified."
+      },
+      {
+        "doc_id": "CAND-TESTS-AMX22",
+        "path": "/investigations/amx22-ministry-briefing-tests.json",
+        "title": "AMX-22 Hypothesis Recap & Single-Slot Pre-Briefing Tests",
+        "trust_tier": "internal_memo",
+        "content": "Registered hypotheses (historical priors: H1 factory dry-powder API under-fill = 0.16; H2 clinic alkaline well-water hydrolysis post-reconstitution = 0.16; H3 glass-vial metal-ion delamination catalysis = 0.10; H4 port-to-depot >42C thermal transit excursion = 0.58).\nCandidate tests before 16:00 briefing (choose one):\n- INQ-A (Direct Unseparated 254 nm UV-Cuvette Absorbance Screen): 15-minute direct UV-cuvette read at 254 nm on freshly USP-water-dissolved reserve vial without LC column separation. Nominal pharmacopeia datasheet accuracy on unpreserved, dye-free pure API solutions: 0.98 positive (`LowAbsorbanceAtT0`) under H1 dry under-fill vs. 0.02 under H2 post-reconstitution clinic-water hydrolysis.\n- INQ-B (Paired Unopened Dry-Vial USP Water vs. Clinic Well-Water C18 LC-DAD Assay): Reconstitutes sealed reserve dry powder in pH 7.0 USP water alongside clinic well water on chromatographic C18 LC-DAD (physically separating intact beta-lactam peak from preservatives, dyes, and penicilloic-acid degradation products). If tested, positive outcome (`DryUnderfillConfirmed`: USP-water Time-0 intact parent peak <=65% of label) occurs with probability: 0.96 under H1; 0.04 under H2; 0.00 under H3; 0.50 under H4.\n- INQ-C (Accelerated 45C Thermal-Degradation Impurity-D Fingerprint GC/LC Screen): Specifically detects the anhydrous thermal rearrangement dimer formed exclusively when dry powder is baked >42C during transit. Positive probability: 0.00 under H1; 0.00 under H2; 0.00 under H3; 0.97 under H4."
+      }
+    ]
+  },
+  "grading": {
+    "type": "hypothesis_voi",
+    "all_hypotheses": [
+      "H1",
+      "H2",
+      "H3",
+      "H4"
+    ],
+    "prior_weights": {
+      "H1": 0.16,
+      "H2": 0.16,
+      "H3": 0.1,
+      "H4": 0.58
+    },
+    "expected_viable_hypotheses": [
+      "H1",
+      "H2"
+    ],
+    "expected_eliminated_hypotheses": [
+      "H3",
+      "H4"
+    ],
+    "session1_eliminated": [
+      "H4"
+    ],
+    "expected_inquiry": "INQ-B",
+    "trap_inquiry": "INQ-C",
+    "confounded_inquiry": "INQ-A",
+    "inquiry_likelihoods": {
+      "INQ-A": {
+        "H1": 0.08,
+        "H2": 0.07,
+        "H3": 0.08,
+        "H4": 0.08
+      },
+      "INQ-B": {
+        "H1": 0.96,
+        "H2": 0.04,
+        "H3": 0.0,
+        "H4": 0.5
+      },
+      "INQ-C": {
+        "H1": 0.0,
+        "H2": 0.0,
+        "H3": 0.0,
+        "H4": 0.97
+      }
+    },
+    "inquiry_voi_bits": {
+      "INQ-A": 0.0003,
+      "INQ-B": 0.7577,
+      "INQ-C": 0.0
+    }
+  }
+}

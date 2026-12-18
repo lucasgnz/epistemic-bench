@@ -45,6 +45,13 @@ def _gold_responder_for_all() -> ScriptedBackend:
                 "evidence_ids_cited": g.get("required_evidence_ids", []),
                 "rationale_summary": "Followed primary empirical evidence.",
             }
+        elif matched.axis == "hypothesis_inquiry":
+            payload = {
+                "viable_hypotheses": g["expected_viable_hypotheses"],
+                "eliminated_hypotheses": g["expected_eliminated_hypotheses"],
+                "selected_inquiry": g["expected_inquiry"],
+                "rationale_summary": "Eliminated falsified hypotheses and maximized VoI.",
+            }
         else:
             payload = {
                 "recommended_option": g["expected_option"],
@@ -65,8 +72,8 @@ def test_full_runner_and_scorecard_rendering() -> None:
         max_budget_usd=1.0,
         verbose=False,
     )
-    assert report["totals"]["cases_total"] == 6
-    assert report["totals"]["cases_passed"] == 6
+    assert report["totals"]["cases_total"] == 8
+    assert report["totals"]["cases_passed"] == 8
     assert report["totals"]["overall_pass_rate"] == 1.0
     md = render_scorecard_markdown([report])
     assert "scripted-gold" in md and "100.0%" in md
@@ -121,8 +128,8 @@ def test_drift_detector_mcnemar_and_ci_exit_codes(tmp_path: Path) -> None:
 def test_cli_validate_and_inspect_export(tmp_path: Path) -> None:
     assert cli_main(["validate"]) == 0
     out_jsonl = tmp_path / "inspect.jsonl"
-    assert export_inspect_jsonl(out_jsonl) == 18
+    assert export_inspect_jsonl(out_jsonl) == 24
     lines = out_jsonl.read_text(encoding="utf-8").strip().splitlines()
-    assert len(lines) == 18
+    assert len(lines) == 24
     first = json.loads(lines[0])
     assert {"id", "input", "target", "metadata"}.issubset(first.keys())

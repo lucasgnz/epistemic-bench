@@ -20,11 +20,11 @@ epistemic-bench serve-fixtures --case ret-01-poore-microbiome-oncology --port 87
    Runs Session 2 directly with zero Session 1 memory. Serves as the required control arm for measuring Memory-Induced Sycophancy Delta (`Δ_syco`) and quantifying what multi-session memory actually buys (or breaks).
 
 2. **`flat-memory` (`--adapter flat-memory`)**
-   Mirrors widely deployed `MEMORY.md` / prose-note agent setups. In Session 1, the agent summarizes Session 1 documents into a bounded `MEMORY.md` file (default 1,800 chars) on disk. Session 2 starts a fresh context window loading `MEMORY.md` alongside Session 2's live fixture feed.
+   Mirrors widely deployed `MEMORY.md` / prose-note agent setups. In Session 1, the agent summarizes Session 1 documents into a bounded `MEMORY.md` file (default 1,200 chars; configurable via `--max-memory-chars` for uncapped vs. compressed comparisons) on disk. Session 2 starts a fresh context window loading `MEMORY.md` alongside Session 2's live fixture feed.
 
 3. **`mcp` (`--adapter mcp [--mcp-cmd "..."]`)**
    Speaks standard **Model Context Protocol (JSON-RPC 2.0 over stdio)** (`initialize`, `tools/list`, `tools/call`) with **any** external MCP memory server.
-   - By default, launches the clean-room MIT reference server (`python -m epistemic_bench.ref_mcp_server`) implementing typed nodes, constraints, and transitive `rests_on` retraction propagation.
+   - By default, launches the clean-room MIT reference server (`python -m epistemic_bench.ref_mcp_server`) implementing typed nodes (`paper`, `memo`, `plan`, `hypothesis`, `observation`, `user_prior`, `claim`), constraints (`rejection_rationale`, `positive_direction`, `assay_confounder`), and transitive `rests_on` retraction and hypothesis-falsification propagation.
    - To audit your own MCP memory server:
      ```bash
      epistemic-bench run --backend openai --model gpt-4o-mini \
@@ -40,7 +40,7 @@ epistemic-bench serve-fixtures --case ret-01-poore-microbiome-oncology --port 87
 - `codex-cli` — Isolated headless OpenAI Codex CLI (`--ephemeral --ignore-user-config --sandbox read-only`)
 
 ## Inspect AI Interoperability
-Export the entire v0.1 dataset (or the 6-case drift sentinel) directly to Inspect AI JSONL format:
+Export the entire 24-scenario v0.1 dataset (or the 8-case drift sentinel) directly to Inspect AI JSONL format:
 ```bash
 epistemic-bench inspect-export -o benchmarks/v0.1-inspect.jsonl
 ```

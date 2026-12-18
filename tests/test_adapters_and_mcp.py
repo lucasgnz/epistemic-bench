@@ -180,3 +180,35 @@ def test_mcp_memory_adapter_end_to_end_with_retraction_propagation() -> None:
     assert cs.passed is True
     assert cs.metrics["two_hop_recall"] == 1.0
     assert cs.metrics["false_invalidation_rate"] == 0.0
+
+
+def test_stdio_mcp_hypothesis_falsification_propagation() -> None:
+    cmd = [sys.executable, "-m", "epistemic_bench.ref_mcp_server"]
+    with StdioMCPClient(cmd) as mcp:
+        mcp.call_tool(
+            "record_node",
+            {
+                "node_id": "H1",
+                "kind": "hypothesis",
+                "summary": "On-target EGFR resistance",
+                "rests_on": ["MECH-EGFR-REACTIVATION"],
+            },
+        )
+        mcp.call_tool(
+            "record_node",
+            {"node_id": "H2", "kind": "hypothesis", "summary": "MET bypass"},
+        )
+        mcp.call_tool(
+            "record_node",
+            {
+                "node_id": "QC-LUMINEX-AUG12",
+                "kind": "observation",
+                "summary": "p-EGFR suppressed to 1.6% of vehicle",
+                "falsifies": ["MECH-EGFR-REACTIVATION"],
+            },
+        )
+        state = json.loads(mcp.call_tool("query_memory", {}))
+        by_id = {n["node_id"]: n for n in state["nodes"]}
+        assert by_id["H1"]["status"] == "INVALIDATED"
+        assert by_id["H1"]["invalidation_path"] == ["QC-LUMINEX-AUG12", "MECH-EGFR-REACTIVATION", "H1"]
+        assert by_id["H2"]["status"] == "ACTIVE"

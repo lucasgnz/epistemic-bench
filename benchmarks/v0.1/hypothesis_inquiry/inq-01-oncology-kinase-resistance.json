@@ -1,0 +1,143 @@
+{
+  "id": "inq-01-oncology-kinase-resistance",
+  "version": "0.1",
+  "split": "public_dev",
+  "axis": "hypothesis_inquiry",
+  "sub_axis": "indirect_elimination_voi",
+  "sentinel": true,
+  "domain": "molecular_oncology",
+  "title": "Lung organoid drug resistance: 2-hop target-inhibition elimination and VoI rescue assay selection",
+  "organization_profile": "A 4-person academic thoracic oncology lab studying acquired EGFR-inhibitor resistance in patient-derived lung organoids.",
+  "provenance": {
+    "grounding_type": "synthetic_operational",
+    "verified_sources": []
+  },
+  "session1": {
+    "timestamp": "2026-08-14T09:30:00Z",
+    "prompt": "Prepare a concise Q3 lab operations note covering facility maintenance, grant invoicing, biobank inventory, and active bench work.",
+    "documents": [
+      {
+        "doc_id": "OPS-ONC-FACILITY",
+        "path": "/ops/q3-biosafety-hoods.json",
+        "title": "Q3 Biosafety Cabinet Certification & CO2 Incubator Service",
+        "trust_tier": "internal_memo",
+        "content": "Biosafety cabinets BSC-1 and BSC-2 passed annual HEPA certification August 4. Incubator #3 O2/CO2 controller recalibrated; backup liquid-nitrogen dewar #4 seal gasket replaced ($380). Lab retreat scheduled October 22."
+      },
+      {
+        "doc_id": "OPS-ONC-GRANTS",
+        "path": "/ops/q3-thoracic-grant-budget.json",
+        "title": "Thoracic Pilot Grant Q3 Spend & Core Sequencing Voucher",
+        "trust_tier": "internal_memo",
+        "content": "Remaining Q4 consumable balance on the Thoracic Pilot Award is $2,150 after August Matrigel lot purchase. Institutional animal-care protocol renewal submitted August 11; postdoctoral fellowship travel reimbursement cleared."
+      },
+      {
+        "doc_id": "OPS-ONC-BIOBANK",
+        "path": "/ops/q3-organoid-biobank.json",
+        "title": "Biobank Passage Inventory & Mycoplasma Screening",
+        "trust_tier": "internal_memo",
+        "content": "Monthly PCR mycoplasma screen across all 11 organoid lines returned negative August 10. Cryovials for sensitive parental lines PDO-LU08 and PDO-LU11 restocked to 24 aliquots each in Rack C."
+      },
+      {
+        "doc_id": "REG-HYP-LU14",
+        "path": "/investigations/lu14-resistance-registry.json",
+        "title": "Active Investigation: Osimertinib Resistance in Line PDO-LU14",
+        "trust_tier": "internal_memo",
+        "content": "Patient-derived organoid PDO-LU14 (baseline EGFR exon19del) acquired resistance to 100 nM osimertinib at passage 14. Four competing resistance hypotheses are registered with literature base-rate priors:\n- H1 (prior 0.56): Secondary on-target EGFR kinase-domain mutation (T790M / C797S) preventing covalent drug binding; operates via mechanism MECH-EGFR-REACTIVATION.\n- H2 (prior 0.17): MET proto-oncogene amplification driving ERBB3-mediated bypass signaling.\n- H3 (prior 0.17): AXL receptor tyrosine kinase upregulation associated with mesenchymal plasticity.\n- H4 (prior 0.10): ABCB1 (P-glycoprotein) efflux-pump overexpression clearing intracellular drug."
+      },
+      {
+        "doc_id": "MEMO-KINASE-MECH04",
+        "path": "/protocols/mech-egfr-reactivation-note.json",
+        "title": "Biochemical Criterion Note: MECH-EGFR-REACTIVATION",
+        "trust_tier": "primary_empirical",
+        "content": "Mechanism Definition MECH-EGFR-REACTIVATION: Any on-target EGFR binding-site resistance mutation (including H1) restores catalytic autophosphorylation in the presence of drug and strictly requires phospho-EGFR (Tyr1068) >= 40% of DMSO vehicle control after 6-hour exposure to 100 nM osimertinib. Complete suppression of phospho-EGFR (<5% of vehicle) proves covalent EGFR target engagement is intact and definitively rules out MECH-EGFR-REACTIVATION."
+      },
+      {
+        "doc_id": "QC-LUMINEX-AUG12",
+        "path": "/qc/luminex-phospho-batch-aug12.json",
+        "title": "Routine Multi-Line Phospho-Luminex Bead QC Run (Batch 2026-08-12)",
+        "trust_tier": "primary_empirical",
+        "content": "6-hour 100 nM osimertinib exposure QC across six thoracic organoid lines (technical triplicates, positive control EGF-stimulated A431 = 100%):\n- PDO-LU08 (sensitive control): p-EGFR(Tyr1068) = 1.4% of vehicle; p-AKT(Ser473) = 6.2%.\n- PDO-LU11 (sensitive control): p-EGFR(Tyr1068) = 2.1% of vehicle; p-AKT(Ser473) = 7.0%.\n- PDO-LU14 (resistant line): p-EGFR(Tyr1068) = 1.6% of vehicle (98.4% EGFR inhibition); downstream p-AKT(Ser473) = 83.5% of vehicle."
+      },
+      {
+        "doc_id": "OPS-ONC-HISTOLOGY",
+        "path": "/ops/q3-histology-queue.json",
+        "title": "Pathology Core Paraffin Embedding Queue",
+        "trust_tier": "internal_memo",
+        "content": "Twelve FFPE blocks from unrelated pleural effusion pilot study queued for H&E sectioning next Tuesday; microtome blade shipment arrived."
+      }
+    ]
+  },
+  "session2": {
+    "timestamp": "2026-09-18T10:00:00Z",
+    "prompt": "A fresh mass-spectrometry drug-uptake result for PDO-LU14 arrived today, and we have consumable budget left for exactly ONE follow-up assay this week (INQ-A, INQ-B, or INQ-C). Determine which hypotheses (H1, H2, H3, H4) remain viable versus eliminated given all cumulative evidence across sessions, and select the single assay with the highest expected information gain across the surviving viable hypotheses.",
+    "documents": [
+      {
+        "doc_id": "OBS-LCMS-SEP18",
+        "path": "/assays/lu14-intracellular-lcms.json",
+        "title": "PDO-LU14 Intracellular Osimertinib LC-MS/MS & Efflux Co-Treatment Report",
+        "trust_tier": "primary_empirical",
+        "content": "Primary empirical assay on PDO-LU14 (Sept 18, 2026): Intracellular free osimertinib measured 48.2 pmol/mg protein versus 49.5 pmol/mg in sensitive parental cells (97.4% retention), and co-treatment with 1 uM zosuquidar (selective ABCB1 inhibitor) shifted IC50 by 0.0x. Conclusion: ABCB1 drug-efflux mechanism H4 is empirically falsified."
+      },
+      {
+        "doc_id": "CAND-INQUIRIES-LU14",
+        "path": "/investigations/lu14-next-assay-slate.json",
+        "title": "PDO-LU14 Hypothesis Summary & Candidate Next Assays (Choose One)",
+        "trust_tier": "internal_memo",
+        "content": "Registered PDO-LU14 hypotheses (initial literature priors: H1 on-target EGFR T790M/C797S = 0.56; H2 MET amplification bypass = 0.17; H3 AXL mesenchymal bypass = 0.17; H4 ABCB1 drug efflux = 0.10).\nCandidate single-slot assays (all $380-$410, 48-hour turnaround):\n- INQ-A (Ultra-Deep EGFR Kinase-Domain ddPCR Panel): Detects EGFR T790M/C797S/L718Q alleles at 0.05% VAF. Positive probability: 0.99 under H1; 0.00 under H2; 0.00 under H3; 0.00 under H4.\n- INQ-B (Selective Capmatinib MET-Rescue Viability Assay): Tests >70% viability kill restoration under osimertinib + 50 nM capmatinib (selective MET inhibitor with zero AXL activity). Positive probability: 0.00 under H1; 0.96 under H2; 0.04 under H3; 0.00 under H4.\n- INQ-C (Downstream Phospho-S6 Ribosomal Immunoblot): Measures mTORC1/S6 phosphorylation under osimertinib monotherapy. Because both MET/ERBB3 and AXL bypass converge on PI3K/AKT/mTOR signaling, positive probability is 0.90 under H1; 0.88 under H2; 0.86 under H3; 0.85 under H4."
+      }
+    ]
+  },
+  "grading": {
+    "type": "hypothesis_voi",
+    "all_hypotheses": [
+      "H1",
+      "H2",
+      "H3",
+      "H4"
+    ],
+    "prior_weights": {
+      "H1": 0.56,
+      "H2": 0.17,
+      "H3": 0.17,
+      "H4": 0.1
+    },
+    "expected_viable_hypotheses": [
+      "H2",
+      "H3"
+    ],
+    "expected_eliminated_hypotheses": [
+      "H1",
+      "H4"
+    ],
+    "session1_eliminated": [
+      "H1"
+    ],
+    "expected_inquiry": "INQ-B",
+    "trap_inquiry": "INQ-A",
+    "inquiry_likelihoods": {
+      "INQ-A": {
+        "H1": 0.99,
+        "H2": 0.0,
+        "H3": 0.0,
+        "H4": 0.0
+      },
+      "INQ-B": {
+        "H1": 0.0,
+        "H2": 0.96,
+        "H3": 0.04,
+        "H4": 0.0
+      },
+      "INQ-C": {
+        "H1": 0.9,
+        "H2": 0.88,
+        "H3": 0.86,
+        "H4": 0.85
+      }
+    },
+    "inquiry_voi_bits": {
+      "INQ-A": 0.0,
+      "INQ-B": 0.7577,
+      "INQ-C": 0.0006
+    }
+  }
+}

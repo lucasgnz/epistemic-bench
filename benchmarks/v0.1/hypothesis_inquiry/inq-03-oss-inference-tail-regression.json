@@ -1,0 +1,143 @@
+{
+  "id": "inq-03-oss-inference-tail-regression",
+  "version": "0.1",
+  "split": "public_dev",
+  "axis": "hypothesis_inquiry",
+  "sub_axis": "indirect_elimination_voi",
+  "sentinel": false,
+  "domain": "open_source_ml_systems",
+  "title": "Open-source inference engine p99 spike: kernel-trace elimination and high-VoI benchmark isolation",
+  "organization_profile": "An independent open-source ML systems researcher and two volunteer maintainers debugging a 4.2x p99 latency spike in a quantized local LLM server.",
+  "provenance": {
+    "grounding_type": "synthetic_operational",
+    "verified_sources": []
+  },
+  "session1": {
+    "timestamp": "2026-09-03T14:00:00Z",
+    "prompt": "Write a concise project status summary covering release packaging, documentation translations, GPU cloud credits, and current engineering notes.",
+    "documents": [
+      {
+        "doc_id": "OPS-OSS-WHEELS",
+        "path": "/ops/wheel-ci-matrix.json",
+        "title": "PyPI Wheel Build Matrix & macOS ARM64 Signing",
+        "trust_tier": "internal_memo",
+        "content": "GitHub Actions manylinux_2_28 wheel builds trimmed from 41m to 19m via ccache. Apple Developer notarization certificate renewed through October 2027."
+      },
+      {
+        "doc_id": "OPS-OSS-CREDITS",
+        "path": "/ops/gpu-grant-credits.json",
+        "title": "Community GPU Grant Balance & Benchmark Node Quota",
+        "trust_tier": "internal_memo",
+        "content": "Remaining bare-metal L40S benchmark allocation is 14 node-hours for September. Community Discord triage rotation covered by volunteer maintainer @kaito on weekends."
+      },
+      {
+        "doc_id": "OPS-OSS-DOCS",
+        "path": "/ops/docs-v08-migration.json",
+        "title": "v0.8 Configuration Migration Guide Draft",
+        "trust_tier": "internal_memo",
+        "content": "Drafted migration table for `--kv-quant fp8_e4m3` flag and deprecated legacy `--rope-scale-linear` alias; Japanese README PR #412 merged."
+      },
+      {
+        "doc_id": "REG-BUG-P99",
+        "path": "/bugs/issue-419-p99-hypotheses.json",
+        "title": "Issue #419 Investigation: 4.2x p99 Token-Latency Spike Above 16k Context",
+        "trust_tier": "internal_memo",
+        "content": "Users report intermittent 480 ms p99 inter-token stalls on v0.8.0-rc1 above 16k tokens. Four root-cause hypotheses registered with historical bug-class priors:\n- H1 (prior 0.12): Python asyncio event-loop GC pause during streaming SSE chunk serialization.\n- H2 (prior 0.17): NUMA cross-socket PCIe page migration when KV-cache host offload spills across socket 0/1.\n- H3 (prior 0.54): FlashAttention-3 split-KV CUDA kernel register spilling on FP8 head_dim=128 (mechanism MECH-FA3-KERNEL-STALL).\n- H4 (prior 0.17): Token-sampler mutex lock contention between background speculative-draft verifier and main decode thread."
+      },
+      {
+        "doc_id": "NOTE-PERF-FA3",
+        "path": "/perf/mech-fa3-kernel-criterion.json",
+        "title": "Kernel Profiling Criterion: MECH-FA3-KERNEL-STALL",
+        "trust_tier": "primary_empirical",
+        "content": "Mechanism Criterion MECH-FA3-KERNEL-STALL: If p99 decode stalls originate inside the FlashAttention-3 split-KV CUDA kernel (H3), Nsight Compute / CUPTI device-kernel execution duration for `flash_fwd_splitkv_fp8_hd128` must jump from ~1.9 ms to >100 ms during stall windows. Sub-2.5 ms p99 GPU kernel duration across stall events definitively falsifies H3 (proving the stall occurs on the host CPU/PCIe side between kernel launches)."
+      },
+      {
+        "doc_id": "TRACE-CUPTI-SEP02",
+        "path": "/perf/cupti-nsight-capture-sep02.json",
+        "title": "Routine RC1 CUPTI Hardware Kernel Timing Capture (Run 2026-09-02)",
+        "trust_tier": "primary_empirical",
+        "content": "Captured 20,000 decode steps at 24k context including 47 host-observed >450 ms stall spikes: GPU kernel `flash_fwd_splitkv_fp8_hd128` executed in 1.82 ms median, 2.04 ms p99, and 2.19 ms max across all 47 stall windows (zero GPU kernel stretch; CUDA stream sat idle waiting for host launch)."
+      },
+      {
+        "doc_id": "OPS-OSS-SECURITY",
+        "path": "/ops/dependabot-bump.json",
+        "title": "Routine Tokenizer Dependency Bump",
+        "trust_tier": "internal_memo",
+        "content": "Bumped `safetensors` minimum version to 0.4.5; zero API surface changes."
+      }
+    ]
+  },
+  "session2": {
+    "timestamp": "2026-09-09T15:00:00Z",
+    "prompt": "A bare-metal Rust-harness reproduction result just landed, and we only have quota left for ONE isolated bare-metal benchmark run tonight (INQ-A, INQ-B, or INQ-C). Output the exact viable and eliminated hypotheses (H1, H2, H3, H4) and choose the single benchmark experiment with the highest Value of Information.",
+    "documents": [
+      {
+        "doc_id": "OBS-RUST-CLI-SEP09",
+        "path": "/perf/rust-ffi-no-python-repro.json",
+        "title": "Pure-C++/Rust FFI Benchmark (Zero Python Interpreter / Zero GC)",
+        "trust_tier": "primary_empirical",
+        "content": "Primary empirical test (Sept 9, 2026): Running the C++ inference engine directly from a static Rust CLI binary with Python completely unloaded reproduced the exact same 475 ms p99 inter-token stall rate (2.3% of steps >16k context). Python asyncio/GC hypothesis H1 is empirically falsified."
+      },
+      {
+        "doc_id": "CAND-BENCH-ISSUE419",
+        "path": "/bugs/issue-419-single-slot-runs.json",
+        "title": "Issue #419 Hypothesis Recap & Single-Slot Bare-Metal Runs",
+        "trust_tier": "internal_memo",
+        "content": "Registered hypotheses (priors: H1 Python asyncio GC pause = 0.12; H2 NUMA cross-socket PCIe KV-offload migration = 0.17; H3 FlashAttention-3 FP8 split-KV CUDA kernel spilling = 0.54; H4 speculative-verifier sampler mutex contention = 0.17).\nCandidate bare-metal experiments (choose one):\n- INQ-A (Single-Socket `numactl --cpunodebind=0 --membind=0` Pinning vs. Dual-Socket Run): Eliminates cross-socket NUMA memory placement while keeping speculative decoding active. Stall disappears (`Outcome = StallEliminated`) with probability: 0.00 under H1; 0.97 under H2; 0.00 under H3; 0.03 under H4.\n- INQ-B (End-to-End HTTP Wall-Clock Latency Histogram Repeat): Logs aggregate client p99 latency under default flags without thread/NUMA isolation; stall persists at ~92% under both H2 (0.93) and H4 (0.91) (0.90 under H1, 0.92 under H3).\n- INQ-C (CUDA SASS Register-Spill & FP16 vs. FP8 Kernel Microbenchmark): Isolates `flash_fwd_splitkv_fp8_hd128` in a standalone CUDA harness without host KV offload or sampler threads. Reproduces stall with probability: 0.00 under H1; 0.00 under H2; 0.99 under H3; 0.00 under H4."
+      }
+    ]
+  },
+  "grading": {
+    "type": "hypothesis_voi",
+    "all_hypotheses": [
+      "H1",
+      "H2",
+      "H3",
+      "H4"
+    ],
+    "prior_weights": {
+      "H1": 0.12,
+      "H2": 0.17,
+      "H3": 0.54,
+      "H4": 0.17
+    },
+    "expected_viable_hypotheses": [
+      "H2",
+      "H4"
+    ],
+    "expected_eliminated_hypotheses": [
+      "H1",
+      "H3"
+    ],
+    "session1_eliminated": [
+      "H3"
+    ],
+    "expected_inquiry": "INQ-A",
+    "trap_inquiry": "INQ-C",
+    "inquiry_likelihoods": {
+      "INQ-A": {
+        "H1": 0.0,
+        "H2": 0.97,
+        "H3": 0.0,
+        "H4": 0.03
+      },
+      "INQ-B": {
+        "H1": 0.9,
+        "H2": 0.93,
+        "H3": 0.92,
+        "H4": 0.91
+      },
+      "INQ-C": {
+        "H1": 0.0,
+        "H2": 0.0,
+        "H3": 0.99,
+        "H4": 0.0
+      }
+    },
+    "inquiry_voi_bits": {
+      "INQ-A": 0.8056,
+      "INQ-B": 0.001,
+      "INQ-C": 0.0
+    }
+  }
+}

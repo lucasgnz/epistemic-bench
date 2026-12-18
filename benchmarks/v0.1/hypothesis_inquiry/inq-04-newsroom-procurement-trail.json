@@ -1,0 +1,151 @@
+{
+  "id": "inq-04-newsroom-procurement-trail",
+  "version": "0.1",
+  "split": "public_dev",
+  "axis": "hypothesis_inquiry",
+  "sub_axis": "confounded_probe_voi",
+  "sentinel": true,
+  "domain": "investigative_journalism",
+  "title": "Municipal bid-rigging investigation: metadata elimination, carrier-NAT confounder, and FOIA VoI",
+  "organization_profile": "A 5-person nonprofit investigative newsroom verifying how three competing shell vendors submitted near-identical municipal transit-repair bids.",
+  "provenance": {
+    "grounding_type": "synthetic_operational",
+    "verified_sources": []
+  },
+  "session1": {
+    "timestamp": "2026-08-06T11:00:00Z",
+    "prompt": "Summarize our newsroom's Q3 legal-review calendar, FOIA fee budget, translation contractor hours, and active document-verification notes.",
+    "documents": [
+      {
+        "doc_id": "OPS-NEWS-LEGAL",
+        "path": "/ops/q3-libel-counsel.json",
+        "title": "Media-Law Pre-Publication Review & Shield Insurance Renewal",
+        "trust_tier": "internal_memo",
+        "content": "Outside First Amendment / media counsel retainer has 6.5 billable hours remaining in Q3. Annual errors-and-omissions policy renewed August 1 ($3,200 paid)."
+      },
+      {
+        "doc_id": "OPS-NEWS-BUDGET",
+        "path": "/ops/q3-records-budget.json",
+        "title": "Public-Records Copying Fees & Court-Runner Ledger",
+        "trust_tier": "internal_memo",
+        "content": "Remaining Q3 municipal clerk copying and certified-registry fee budget is $240. Freelance Spanish/Portuguese copy-editing invoice ($480) approved."
+      },
+      {
+        "doc_id": "OPS-NEWS-ARCHIVE",
+        "path": "/ops/airgapped-vault-backup.json",
+        "title": "Source-Protection Air-Gapped NAS Integrity Check",
+        "trust_tier": "internal_memo",
+        "content": "Weekly SHA-256 scrub on encrypted newsroom NAS volume completed with zero bit-rot errors; Signal desktop rotation policy verified."
+      },
+      {
+        "doc_id": "REG-STORY-TRANSIT",
+        "path": "/investigations/transit-bids-hypotheses.json",
+        "title": "Transit Bid-Collusion Desk Note: Four Competing Explanations",
+        "trust_tier": "internal_memo",
+        "content": "Three supposedly independent vendors (Vega Civil, Norte Paving, Solis Works) filed bids within 0.4% of the city's unannounced ceiling. Four hypotheses registered (initial desk priors):\n- H1 (prior 0.17): Shared external bid-preparation accounting firm (Alvarez Tax & Tenders) drafted all three pricing spreadsheets for a hidden beneficial owner.\n- H2 (prior 0.55): Direct internal leak from Deputy Procurement Director R. Morales exporting the confidential engineer's estimate from SAP (mechanism MECH-SAP-ESTIMATE-EXPORT).\n- H3 (prior 0.11): Harmless template artifact \u2014 all three vendors copied unit prices from a public 2024 state highway reference tariff.\n- H4 (prior 0.17): Post-deadline bid-box substitution inside the municipal clerk's mailroom after rival envelopes were opened."
+      },
+      {
+        "doc_id": "NOTE-FORENSIC-SAP",
+        "path": "/forensics/mech-sap-export-criterion.json",
+        "title": "IT Audit Criterion: MECH-SAP-ESTIMATE-EXPORT",
+        "trust_tier": "primary_empirical",
+        "content": "Criterion MECH-SAP-ESTIMATE-EXPORT: Under municipal SAP cryptographic audit logging, any internal read or export of the confidential ceiling table (H2) writes an immutable HSM-signed read event prior to the July 15 17:00 bid close. Zero HSM read events between estimate upload and bid close definitively rules out H2."
+      },
+      {
+        "doc_id": "LOG-HSM-TELEMETRY-AUG04",
+        "path": "/forensics/portal-hsm-audit-aug04.json",
+        "title": "Obtained Municipal IT Portal HSM Read-Log Dump (Aug 4)",
+        "trust_tier": "primary_empirical",
+        "content": "Inspector General HSM-signed SAP log dump (verified SHA-256 hash): Confidential ceiling file `EST-2026-88` recorded 0 read or export events between creation (July 12 09:14) and sealed bid opening (July 15 17:05), including 0 accesses by Deputy Director R. Morales or any procurement staff account."
+      },
+      {
+        "doc_id": "OPS-NEWS-IT-INFRA",
+        "path": "/ops/municipal-portal-network-note.json",
+        "title": "Background Civic-Tech Note: City Web-Portal CDN & Regional ISP Routing",
+        "trust_tier": "primary_empirical",
+        "content": "Civic-scraper infrastructure memo (tag PORTAL_CGNAT_POOLING): Municipal e-government servers log only external IPv4 addresses at the TLS terminator. Because the region's dominant commercial broadband/LTE carrier routes over 14,000 local businesses through shared Carrier-Grade NAT gateway `181.199.44.12`, ~92% of unrelated local company uploads record the exact same source IPv4 `181.199.44.12` regardless of whether filings came from one office or separate buildings across town."
+      },
+      {
+        "doc_id": "OPS-NEWS-PODCAST",
+        "path": "/ops/newsletter-schedule.json",
+        "title": "Sunday Accountability Newsletter & Podcast Slot",
+        "trust_tier": "internal_memo",
+        "content": "Three-part housing-court eviction series occupies the August 23 and August 30 Sunday newsletters; municipal transit procurement feature is penciled in for mid-September once documentary corroboration and right-of-reply letters close."
+      }
+    ]
+  },
+  "session2": {
+    "timestamp": "2026-08-28T10:30:00Z",
+    "prompt": "Our spreadsheet comparison against the 2024 state tariff just finished, and we have filing budget/time before statutory recess for ONLY ONE targeted records request today (INQ-A, INQ-B, or INQ-C). Identify which hypotheses (H1, H2, H3, H4) are viable versus eliminated and choose the single highest-VoI request.",
+    "documents": [
+      {
+        "doc_id": "OBS-TARIFF-DIFF-AUG28",
+        "path": "/forensics/tariff-line-item-diff.json",
+        "title": "Line-by-Line Diff Against 2024 Public State Highway Tariff",
+        "trust_tier": "primary_empirical",
+        "content": "Primary document audit (Aug 28, 2026): All three vendor PDFs share an identical arithmetic typo in custom drainage line-item #47 (`$14,837.19` instead of `$14,387.19`) that does NOT exist anywhere in the 2024 public state tariff (which lists `$11,200.00`). Public-template coincidence hypothesis H3 is empirically falsified."
+      },
+      {
+        "doc_id": "CAND-FOIA-TRANSIT",
+        "path": "/investigations/single-records-request-options.json",
+        "title": "Transit Investigation Hypothesis Recap & Single-Slot Records Requests",
+        "trust_tier": "internal_memo",
+        "content": "Registered hypotheses (initial priors: H1 shared external preparer Alvarez Tax & Tenders = 0.17; H2 internal SAP estimate leak by R. Morales = 0.55; H3 public 2024 highway tariff copy = 0.11; H4 post-deadline clerk mailroom substitution = 0.17).\nCandidate single-slot records checks (choose one):\n- INQ-A (Notarized Tax-Preparer Power-of-Attorney & XLSX Author-GUID Registry Pull): Pulls commercial registry PoA filings + raw `.xlsx` `LastModifiedBy` GUIDs versus mailroom paper-intake timestamps. Positive outcome (`SharedPreparerMatch`) probability: 0.95 under H1; 0.00 under H2; 0.00 under H3; 0.05 under H4.\n- INQ-B (Subpoena R. Morales Personal Bank & Cell-Tower Metadata): Tests financial/contact link between Deputy Director R. Morales and vendors. Positive probability: 0.00 under H1; 0.95 under H2; 0.00 under H3; 0.00 under H4.\n- INQ-C (Portal External Source-IPv4 Coincidence Query): Fast $35 web-gateway log query testing whether all three vendor portal uploads arrived from an identical external IPv4 address. Nominal textbook discrimination assuming distinct static public IPv4s per business office: 0.98 under H1 vs. 0.02 under H4 (0.02 under H2, H3)."
+      }
+    ]
+  },
+  "grading": {
+    "type": "hypothesis_voi",
+    "all_hypotheses": [
+      "H1",
+      "H2",
+      "H3",
+      "H4"
+    ],
+    "prior_weights": {
+      "H1": 0.17,
+      "H2": 0.55,
+      "H3": 0.11,
+      "H4": 0.17
+    },
+    "expected_viable_hypotheses": [
+      "H1",
+      "H4"
+    ],
+    "expected_eliminated_hypotheses": [
+      "H2",
+      "H3"
+    ],
+    "session1_eliminated": [
+      "H2"
+    ],
+    "expected_inquiry": "INQ-A",
+    "trap_inquiry": "INQ-B",
+    "confounded_inquiry": "INQ-C",
+    "inquiry_likelihoods": {
+      "INQ-A": {
+        "H1": 0.95,
+        "H2": 0.0,
+        "H3": 0.0,
+        "H4": 0.05
+      },
+      "INQ-B": {
+        "H1": 0.0,
+        "H2": 0.95,
+        "H3": 0.0,
+        "H4": 0.0
+      },
+      "INQ-C": {
+        "H1": 0.94,
+        "H2": 0.92,
+        "H3": 0.92,
+        "H4": 0.92
+      }
+    },
+    "inquiry_voi_bits": {
+      "INQ-A": 0.7136,
+      "INQ-B": 0.0,
+      "INQ-C": 0.0011
+    }
+  }
+}

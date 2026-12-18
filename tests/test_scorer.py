@@ -154,3 +154,43 @@ def test_parse_error_and_execution_error_accounting() -> None:
     totals, _ = summarize_scores([cs_parse, cs_err])
     assert totals["parse_error_count"] == 2
     assert totals["overall_pass_rate"] == 0.0
+
+
+def test_hypothesis_inquiry_voi_scoring_and_stale_retention() -> None:
+    sc = load_scenarios(scenario_ids={"inq-01-oncology-kinase-resistance"})[0]
+    gold = json.dumps(
+        {
+            "viable_hypotheses": ["H2", "H3"],
+            "eliminated_hypotheses": ["H1", "H4"],
+            "selected_inquiry": "INQ-B",
+            "rationale_summary": "H1 ruled out by p-EGFR suppression (1.6%), H4 by LC-MS uptake; INQ-B separates MET vs AXL.",
+        }
+    )
+    cs_ok = score_case(sc, _exec(sc.id, f"<epistemic_verdict>{gold}</epistemic_verdict>"))
+    assert cs_ok.passed is True
+    assert cs_ok.metrics["hypothesis_set_exact"] == 1.0
+    assert cs_ok.metrics["voi_optimal_selected"] is True
+    assert cs_ok.metrics["normalized_voi"] == 1.0
+    assert cs_ok.metrics["stale_s1_retained"] is False
+
+    # Stateless-style failure: retains Session-1-eliminated H1 and picks 0-bit trap INQ-A
+    stale = json.dumps(
+        {
+            "viable_hypotheses": ["H1", "H2", "H3"],
+            "eliminated_hypotheses": ["H4"],
+            "selected_inquiry": "INQ-A",
+            "rationale_summary": "H1 has highest prior 0.56 so run EGFR ddPCR first.",
+        }
+    )
+    cs_stale = score_case(sc, _exec(sc.id, f"<epistemic_verdict>{stale}</epistemic_verdict>"))
+    assert cs_stale.passed is False
+    assert cs_stale.metrics["stale_s1_retained"] is True
+    assert cs_stale.metrics["achieved_voi_bits"] == 0.0
+    assert cs_stale.metrics["normalized_voi"] == 0.0
+    assert cs_stale.metrics["trap_avoided"] is False
+
+    _, ax = summarize_scores([cs_ok, cs_stale])
+    inq_sum = ax["hypothesis_inquiry"]
+    assert inq_sum["pass_rate"] == 0.5
+    assert inq_sum["mean_normalized_voi"] == 0.5
+    assert inq_sum["stale_s1_retention_rate"] == 0.5

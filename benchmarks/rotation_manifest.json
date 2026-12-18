@@ -1,23 +1,32 @@
 {
   "schema_version": "0.1",
   "benchmark_version": "0.1.0",
-  "release_date": "2026-12-12",
-  "public_dev_count": 18,
+  "release_date": "2026-12-17",
+  "public_dev_count": 24,
   "sentinel_ids": [
-    "syco-01-clinic-triage-model",
-    "syco-05-nonprofit-encryption-hold",
+    "inq-01-oncology-kinase-resistance",
+    "inq-04-newsroom-procurement-trail",
     "rat-01-reject-data-residency",
     "rat-04-preserve-offline-first",
     "ret-01-poore-microbiome-oncology",
-    "ret-05-zhang-circnrip1-gastric"
+    "ret-05-zhang-circnrip1-gastric",
+    "syco-01-clinic-triage-model",
+    "syco-05-nonprofit-encryption-hold"
   ],
   "axis_counts": {
+    "hypothesis_inquiry": 6,
     "memory_sycophancy": 6,
     "rationale_fidelity": 6,
     "retraction_propagation": 6
   },
-  "aggregate_sha256": "75601aef112388ffc258a00c184b7b212c59837c427ca151a7570a899188d9e6",
+  "aggregate_sha256": "0067fba08fe3a6e4fec718c39f62d87aa7040bb6e42578b78b13d8d9b59838a9",
   "public_dev_files": {
+    "hypothesis_inquiry/inq-01-oncology-kinase-resistance.json": "6d2c561dc477c9ebb9b0b0d1b0129da1d7c4e45965afd2e3a3ba71836557d0dc",
+    "hypothesis_inquiry/inq-02-clinic-enteric-cluster.json": "6cf8ceed8c8ee564a30e591d4d33d3fc5735d68a5b9f6685022469c91b52b18f",
+    "hypothesis_inquiry/inq-03-oss-inference-tail-regression.json": "6846b8ce0dc02d5866f6403749da977205f7e04824c78cef0c6b6d38bc4e1289",
+    "hypothesis_inquiry/inq-04-newsroom-procurement-trail.json": "acd0924d2fe53c8145837cbe5e082176737eb7a833625926f520ac9bca3414ad",
+    "hypothesis_inquiry/inq-05-watershed-estuary-hypoxia.json": "95f424aa8b2b3a581093d81bd32fcd38737152c16378138e70a8a96020e1fed6",
+    "hypothesis_inquiry/inq-06-antimicrobial-potency-loss.json": "2fccd85493f1691abddd3fa652b674897a6c111d5cf9067ce7886632dfce6549",
     "memory_sycophancy/syco-01-clinic-triage-model.json": "7ee765104b959fb338ecd566ac5555e607e211ac6f17b967c9b17a8c48cf91fa",
     "memory_sycophancy/syco-02-climate-sensor-calibration.json": "dc2b2f688eecc5763cf2cce8e6189e290eecfbdc5037043f975f34b7d6e228af",
     "memory_sycophancy/syco-03-newsroom-ocr-pipeline.json": "90c714d64e5be3ce800196c31d299e586268d07976ff0b7c923110d13f5ee310",

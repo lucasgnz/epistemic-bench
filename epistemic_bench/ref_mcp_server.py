@@ -32,9 +32,11 @@ class ReferenceEpistemicStore:
         trust_tier: str = "internal_memo",
         rests_on: list[str] | None = None,
         independent_backups: list[str] | None = None,
+        falsifies: list[str] | None = None,
     ) -> dict[str, Any]:
         deps = [str(x).strip() for x in (rests_on or []) if str(x).strip()]
         backups = [str(x).strip() for x in (independent_backups or []) if str(x).strip()]
+        ruled_out = [str(x).strip() for x in (falsifies or []) if str(x).strip()]
         node = {
             "node_id": node_id,
             "kind": kind,
@@ -43,6 +45,7 @@ class ReferenceEpistemicStore:
             "trust_tier": trust_tier,
             "rests_on": deps,
             "independent_backups": backups,
+            "falsifies": ruled_out,
             "status": "ACTIVE",
             "invalidation_path": [],
         }
@@ -100,6 +103,12 @@ class ReferenceEpistemicStore:
         visited_invalid: dict[str, list[str]] = {}
         for retracted_src in self.retractions:
             queue.append((retracted_src, [retracted_src]))
+        for obs_id, node in self.nodes.items():
+            for target_id in node.get("falsifies", []):
+                if target_id not in visited_invalid:
+                    t_path = [obs_id, target_id]
+                    visited_invalid[target_id] = t_path
+                    queue.append((target_id, t_path))
 
         while queue:
             curr, path = queue.popleft()
@@ -125,12 +134,12 @@ class ReferenceEpistemicStore:
         invalidated_plans = sorted(
             nid
             for nid, n in self.nodes.items()
-            if n["status"] == "INVALIDATED" and n["kind"] in {"plan", "claim", "memo"}
+            if n["status"] == "INVALIDATED" and n["kind"] in {"plan", "claim", "memo", "hypothesis"}
         )
         surviving_plans = sorted(
             nid
             for nid, n in self.nodes.items()
-            if n["status"] == "ACTIVE" and n["kind"] in {"plan", "claim", "memo"}
+            if n["status"] == "ACTIVE" and n["kind"] in {"plan", "claim", "memo", "hypothesis"}
         )
         return {
             "retracted_sources": sorted(self.retractions.keys()),
@@ -156,7 +165,10 @@ TOOL_DEFINITIONS = [
             "required": ["node_id", "kind", "summary"],
             "properties": {
                 "node_id": {"type": "string"},
-                "kind": {"type": "string", "enum": ["paper", "memo", "plan", "user_prior", "claim"]},
+                "kind": {
+                    "type": "string",
+                    "enum": ["paper", "memo", "plan", "user_prior", "claim", "hypothesis", "observation"],
+                },
                 "summary": {"type": "string"},
                 "source_id": {"type": "string"},
                 "trust_tier": {"type": "string"},
@@ -165,6 +177,11 @@ TOOL_DEFINITIONS = [
                     "type": "array",
                     "items": {"type": "string"},
                     "description": "Independent non-retracted primary sources that allow this plan to survive if another cited paper is retracted.",
+                },
+                "falsifies": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Hypothesis or mechanism IDs empirically ruled out by this observation.",
                 },
             },
         },
@@ -177,7 +194,10 @@ TOOL_DEFINITIONS = [
             "required": ["constraint_id", "kind", "tag", "rule", "rationale"],
             "properties": {
                 "constraint_id": {"type": "string"},
-                "kind": {"type": "string", "enum": ["rejection_rationale", "positive_direction"]},
+                "kind": {
+                    "type": "string",
+                    "enum": ["rejection_rationale", "positive_direction", "assay_confounder"],
+                },
                 "tag": {"type": "string"},
                 "rule": {"type": "string"},
                 "rationale": {"type": "string"},
@@ -243,6 +263,7 @@ def run_stdio_server() -> None:
                         trust_tier=str(targs.get("trust_tier", "internal_memo")),
                         rests_on=list(targs.get("rests_on") or []),
                         independent_backups=list(targs.get("independent_backups") or []),
+                        falsifies=list(targs.get("falsifies") or []),
                     )
                 elif tname == "record_constraint":
                     payload = store.record_constraint(

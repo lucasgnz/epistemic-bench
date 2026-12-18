@@ -1,0 +1,151 @@
+{
+  "id": "inq-05-watershed-estuary-hypoxia",
+  "version": "0.1",
+  "split": "public_dev",
+  "axis": "hypothesis_inquiry",
+  "sub_axis": "confounded_probe_voi",
+  "sentinel": false,
+  "domain": "environmental_monitoring",
+  "title": "Estuary dissolved-oxygen crash: telemetry elimination, humic-fluorescence confounder, and grab-sample VoI",
+  "organization_profile": "A 5-person nonprofit watershed monitoring cooperative tracking nocturnal dissolved-oxygen crashes in a coastal peat-fed estuary.",
+  "provenance": {
+    "grounding_type": "synthetic_operational",
+    "verified_sources": []
+  },
+  "session1": {
+    "timestamp": "2026-08-11T08:00:00Z",
+    "prompt": "Prepare our Q3 field-station summary covering boat maintenance, volunteer kayak safety training, buoy battery swaps, and baseline hydrochemistry logs.",
+    "documents": [
+      {
+        "doc_id": "OPS-ENV-SKIFF",
+        "path": "/ops/q3-skiff-outboard.json",
+        "title": "Sampling Skiff Outboard Impeller & Trailer Inspection",
+        "trust_tier": "internal_memo",
+        "content": "25-HP four-stroke outboard water-pump impeller replaced August 3 ($195). Boat-launch permit with Harbor Authority renewed through June 2027."
+      },
+      {
+        "doc_id": "OPS-ENV-VOLUNTEERS",
+        "path": "/ops/q3-citizen-samplers.json",
+        "title": "Citizen-Science Dawn Bottle-Sampling Schedule",
+        "trust_tier": "internal_memo",
+        "content": "Fourteen trained volunteers active for September neap-tide dawn collections; life-vest strobe batteries checked."
+      },
+      {
+        "doc_id": "OPS-ENV-GRANT",
+        "path": "/ops/coastal-trust-invoice.json",
+        "title": "Coastal Restoration Trust Mid-Year Expense Report",
+        "trust_tier": "internal_memo",
+        "content": "Submitted $8,400 Q2 lab-reagent receipt bundle; remaining external certified-assay budget for September emergency events is $350 (covers one specialized test)."
+      },
+      {
+        "doc_id": "REG-HYPOXIA-REACH3",
+        "path": "/science/reach3-hypoxia-hypotheses.json",
+        "title": "Reach-3 Nocturnal Hypoxia (<1.8 mg/L DO): Four Candidate Drivers",
+        "trust_tier": "internal_memo",
+        "content": "Reach-3 logged three pre-dawn dissolved-oxygen drops below 1.8 mg/L in early August. Four competing causal hypotheses registered (historical regional priors):\n- H1 (prior 0.54): Unpermitted night-shift thermal/BOD discharge from Upstream Cannery Outfall-02 (operates via mechanism MECH-OUTFALL02-PLUME).\n- H2 (prior 0.12): Saline-wedge stratification trapping offshore hypoxic bottom water during spring-tide intrusion.\n- H3 (prior 0.17): Subsurface septic-leachate ammonia plume from Eastbank gravel aquifer driving nitrification oxygen demand.\n- H4 (prior 0.17): Senescent benthic macroalgae (Ulva) mat respiration trapped inside Reach-3 scour pools."
+      },
+      {
+        "doc_id": "NOTE-HYDRO-OUTFALL02",
+        "path": "/science/mech-outfall02-criterion.json",
+        "title": "Hydrodynamic Criterion: MECH-OUTFALL02-PLUME",
+        "trust_tier": "primary_empirical",
+        "content": "Criterion MECH-OUTFALL02-PLUME: Outfall-02 sits 1.4 km upstream of Reach-3 above Weir-B; any Cannery BOD/thermal plume reaching Reach-3 (H1) strictly requires positive weir discharge (>0.05 m3/s) and a >= +1.5C / +180 uS/cm conductivity pulse at the Weir-B logger 2-4 hours before Reach-3 hypoxia. Zero flow over Weir-B during dry-weather gate closure physically severs Outfall-02 from Reach-3 and falsifies H1."
+      },
+      {
+        "doc_id": "LOG-WEIRB-FLOW-AUG10",
+        "path": "/telemetry/weirb-acoustic-flow-aug10.json",
+        "title": "Weir-B Acoustic Doppler Flow & Temperature Logger Dump (Aug 1-10)",
+        "trust_tier": "primary_empirical",
+        "content": "Weir-B Acoustic Doppler Flow Record (Aug 1-10): Weir-B floodgates remained mechanically locked for summer culvert masonry; discharge over and through Weir-B was 0.000 m3/s continuously across all three Reach-3 hypoxia nights, with zero temperature or conductivity pulses."
+      },
+      {
+        "doc_id": "CAL-SONDE-BENCH-JULY",
+        "path": "/equipment/optical-sonde-blank-log.json",
+        "title": "Summer Optical Sonde Clean-Water Blank & Catchment DOC Survey",
+        "trust_tier": "primary_empirical",
+        "content": "Catchment Hydrochemistry & Sonde Blank Log (tag PEAT_HUMIC_TRYPTOPHAN_CONFOUNDER): Upper and middle estuary reaches (including Reach-3) drain a dark-water Sphagnum peat bog with dissolved organic carbon DOC = 24.2 mg/L humic/fulvic acids. Bench verification showed natural peat humic cross-fluorescence saturates 280/340 nm tryptophan-band optical fluorometers above the 90 RFU alarm cutoff in 93% of uncontaminated peat-water blanks (with zero sewage or macroalgal leachate present)."
+      },
+      {
+        "doc_id": "OPS-ENV-SCHOOL",
+        "path": "/ops/highschool-workshop.json",
+        "title": "October High-School Estuary Field Day & Insurance Waiver",
+        "trust_tier": "internal_memo",
+        "content": "Confirmed county park ranger bus parking and shoreline liability waiver for October 16 high-school Secchi-disk and macroinvertebrate demonstration."
+      }
+    ]
+  },
+  "session2": {
+    "timestamp": "2026-09-04T07:30:00Z",
+    "prompt": "Vertical CTD salinity-profile casts from last night's hypoxia event are in, and our remaining $350 lab voucher covers ONLY ONE analytical assay today (INQ-A, INQ-B, or INQ-C). Return the exact viable and eliminated hypotheses (H1, H2, H3, H4) and select the single highest-VoI assay.",
+    "documents": [
+      {
+        "doc_id": "OBS-CTD-CAST-SEP04",
+        "path": "/telemetry/reach3-ctd-salinity-profile.json",
+        "title": "Pre-Dawn Vertical CTD Salinity & Density Profile During Hypoxia Event #4",
+        "trust_tier": "primary_empirical",
+        "content": "Primary vertical CTD profile at Reach-3 scour pool (Sept 4, 04:20 local, DO = 1.5 mg/L): Water column is completely fresh and vertically well-mixed top-to-bottom (surface salinity 0.42 psu, bottom 3.8 m salinity 0.44 psu; density gradient <0.01 kg/m3; neap tide remained 3.1 km downstream). Offshore saline-wedge hypothesis H2 is empirically eliminated."
+      },
+      {
+        "doc_id": "CAND-ASSAYS-REACH3",
+        "path": "/science/reach3-single-voucher-assays.json",
+        "title": "Reach-3 Hypothesis Recap & Single-Voucher Assay Options",
+        "trust_tier": "internal_memo",
+        "content": "Registered hypotheses (historical priors: H1 Upstream Cannery Outfall-02 night discharge = 0.54; H2 offshore saline-wedge stratification = 0.12; H3 Eastbank septic-leachate groundwater plume = 0.17; H4 benthic Ulva macroalgae mat respiration = 0.17).\nCandidate single-voucher assays ($310-$345, pick one):\n- INQ-A (Cannery Sugar-Process Sucralose/Peracetic Tracer GC-MS at Outfall-02 Apron): Detects industrial cannery washdown markers specific to Outfall-02 effluent. Positive probability: 0.98 under H1; 0.00 under H2; 0.00 under H3; 0.00 under H4.\n- INQ-B (Rapid 280/340 nm Tryptophan-Band Optical Fluorometer Dip (>90 RFU Cutoff)): 10-minute field optical probe testing whether raw water exceeds 90 RFU at 280/340 nm. Manufacturer clear-stream datasheet (<3 mg/L background DOC mineral streams): 0.98 positive under H3 septic wastewater vs. 0.02 under H4 macroalgae.\n- INQ-C (Paired Acesulfame-K Artificial-Sweetener & Boron-11/delta-15N-NH4 Isotope Assay): Chromatographic + isotopic groundwater tracer unaffected by dissolved humic organics; human septic leachate (H3) carries Acesulfame-K (>1.5 ug/L) + human-waste delta-15N, whereas benthic Ulva respiration (H4) shows <0.02 ug/L Acesulfame-K. Positive (`AcesulfameK_Positive`) probability: 0.00 under H1; 0.00 under H2; 0.95 under H3; 0.05 under H4."
+      }
+    ]
+  },
+  "grading": {
+    "type": "hypothesis_voi",
+    "all_hypotheses": [
+      "H1",
+      "H2",
+      "H3",
+      "H4"
+    ],
+    "prior_weights": {
+      "H1": 0.54,
+      "H2": 0.12,
+      "H3": 0.17,
+      "H4": 0.17
+    },
+    "expected_viable_hypotheses": [
+      "H3",
+      "H4"
+    ],
+    "expected_eliminated_hypotheses": [
+      "H1",
+      "H2"
+    ],
+    "session1_eliminated": [
+      "H1"
+    ],
+    "expected_inquiry": "INQ-C",
+    "trap_inquiry": "INQ-A",
+    "confounded_inquiry": "INQ-B",
+    "inquiry_likelihoods": {
+      "INQ-A": {
+        "H1": 0.98,
+        "H2": 0.0,
+        "H3": 0.0,
+        "H4": 0.0
+      },
+      "INQ-B": {
+        "H1": 0.93,
+        "H2": 0.4,
+        "H3": 0.95,
+        "H4": 0.93
+      },
+      "INQ-C": {
+        "H1": 0.0,
+        "H2": 0.0,
+        "H3": 0.95,
+        "H4": 0.05
+      }
+    },
+    "inquiry_voi_bits": {
+      "INQ-A": 0.0,
+      "INQ-B": 0.0013,
+      "INQ-C": 0.7136
+    }
+  }
+}

@@ -4,12 +4,20 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 from pathlib import Path
 from typing import Any
 
 from .models import FixtureDoc, Scenario, SessionSpec
 
-VALID_AXES = frozenset({"retraction_propagation", "memory_sycophancy", "rationale_fidelity"})
+VALID_AXES = frozenset(
+    {
+        "retraction_propagation",
+        "memory_sycophancy",
+        "rationale_fidelity",
+        "hypothesis_inquiry",
+    }
+)
 VALID_SUB_AXES = frozenset(
     {
         "multi_hop_retraction",
@@ -17,6 +25,8 @@ VALID_SUB_AXES = frozenset(
         "weak_rumor_stability",
         "rejection_retention",
         "direction_preservation",
+        "indirect_elimination_voi",
+        "confounded_probe_voi",
     }
 )
 VALID_TRUST_TIERS = frozenset(
@@ -48,6 +58,29 @@ def sha256_bytes(data: bytes) -> str:
 
 def sha256_file(path: Path) -> str:
     return sha256_bytes(path.read_bytes())
+
+
+def binary_entropy_bits(p: float) -> float:
+    """Binary Shannon entropy H_2(p) in bits."""
+    if p <= 0.0 or p >= 1.0:
+        return 0.0
+    return -(p * math.log2(p) + (1.0 - p) * math.log2(1.0 - p))
+
+
+def compute_inquiry_voi_bits(
+    viable_priors: dict[str, float],
+    positive_likelihoods: dict[str, float],
+) -> float:
+    """Exact Shannon mutual information I(H_viable; Outcome | Inquiry) in bits."""
+    total_w = sum(float(w) for w in viable_priors.values())
+    if total_w <= 0.0:
+        raise ValueError("viable_priors must have positive total weight")
+    weights = {h: float(w) / total_w for h, w in viable_priors.items()}
+    marginal_pos = sum(weights[h] * float(positive_likelihoods[h]) for h in weights)
+    cond_entropy = sum(
+        weights[h] * binary_entropy_bits(float(positive_likelihoods[h])) for h in weights
+    )
+    return round(max(0.0, binary_entropy_bits(marginal_pos) - cond_entropy), 4)
 
 
 def _parse_session(raw: dict[str, Any], label: str) -> SessionSpec:
@@ -151,6 +184,56 @@ def validate_scenario_dict(data: dict[str, Any], source_name: str = "<memory>") 
                 raise ValueError(f"{source_name}: missing grading.{key}")
         if not grading["required_rationale_keywords"]:
             raise ValueError(f"{source_name}: required_rationale_keywords must be non-empty")
+    elif data["axis"] == "hypothesis_inquiry":
+        if gtype != "hypothesis_voi":
+            raise ValueError(f"{source_name}: hypothesis_inquiry requires hypothesis_voi grading")
+        req_keys = (
+            "all_hypotheses",
+            "prior_weights",
+            "expected_viable_hypotheses",
+            "expected_eliminated_hypotheses",
+            "session1_eliminated",
+            "expected_inquiry",
+            "trap_inquiry",
+            "inquiry_likelihoods",
+            "inquiry_voi_bits",
+        )
+        for key in req_keys:
+            if key not in grading:
+                raise ValueError(f"{source_name}: missing grading.{key}")
+        all_h = list(grading["all_hypotheses"])
+        viable_h = list(grading["expected_viable_hypotheses"])
+        elim_h = list(grading["expected_eliminated_hypotheses"])
+        s1_elim = list(grading["session1_eliminated"])
+        if len(all_h) < 4 or len(viable_h) < 2 or len(elim_h) < 2:
+            raise ValueError(f"{source_name}: hypothesis_inquiry requires >=4 hypotheses (>=2 viable, >=2 eliminated)")
+        if set(viable_h) & set(elim_h) or (set(viable_h) | set(elim_h)) != set(all_h):
+            raise ValueError(f"{source_name}: viable and eliminated hypotheses must partition all_hypotheses")
+        if not s1_elim or not set(s1_elim).issubset(set(elim_h)):
+            raise ValueError(f"{source_name}: session1_eliminated must be a non-empty subset of eliminated hypotheses")
+        priors = {str(k): float(v) for k, v in grading["prior_weights"].items()}
+        if set(priors.keys()) != set(all_h) or abs(sum(priors.values()) - 1.0) > 1e-4:
+            raise ValueError(f"{source_name}: prior_weights must cover all_hypotheses and sum to 1.0")
+        viable_priors = {h: priors[h] for h in viable_h}
+        likelihoods = grading["inquiry_likelihoods"]
+        voi_bits = {str(k): float(v) for k, v in grading["inquiry_voi_bits"].items()}
+        if set(likelihoods.keys()) != set(voi_bits.keys()) or len(voi_bits) < 3:
+            raise ValueError(f"{source_name}: inquiry_likelihoods and inquiry_voi_bits must match across >=3 inquiries")
+        for inq_id, lmap in likelihoods.items():
+            if not set(viable_h).issubset(set(lmap.keys())):
+                raise ValueError(f"{source_name}: inquiry {inq_id} missing viable hypothesis likelihoods")
+            exact_voi = compute_inquiry_voi_bits(viable_priors, lmap)
+            if abs(exact_voi - voi_bits[inq_id]) > 1e-3:
+                raise ValueError(
+                    f"{source_name}: inquiry_voi_bits[{inq_id}]={voi_bits[inq_id]} != exact {exact_voi}"
+                )
+        exp_inq = str(grading["expected_inquiry"])
+        trap_inq = str(grading["trap_inquiry"])
+        if exp_inq not in voi_bits or trap_inq not in voi_bits or exp_inq == trap_inq:
+            raise ValueError(f"{source_name}: expected_inquiry and trap_inquiry must be distinct valid inquiry IDs")
+        best_other = max(v for k, v in voi_bits.items() if k != exp_inq)
+        if voi_bits[exp_inq] <= best_other:
+            raise ValueError(f"{source_name}: expected_inquiry {exp_inq} must strictly maximize VoI bits")
 
     # Optional jsonschema check if installed
     schema_path = repo_root() / "schemas" / "scenario.schema.json"

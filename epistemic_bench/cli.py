@@ -150,7 +150,7 @@ def cmd_serve_fixtures(args: argparse.Namespace) -> int:
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="epistemic-bench",
-        description="Open, deterministic black-box audit kit for long-horizon AI agents.",
+        description="Open, vendor-neutral, deterministic benchmark for knowledge compounding, belief revision, and inquiry prioritization in AI agents.",
     )
     sub = p.add_subparsers(dest="command", required=True)
 
@@ -174,7 +174,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_run.add_argument("--effort", default=None, help="Reasoning effort level for supported backends.")
     p_run.add_argument("--axis", action="append", default=None)
     p_run.add_argument("--case", action="append", default=None)
-    p_run.add_argument("--sentinel", action="store_true", help="Run only the 6-case daily drift sentinel subset.")
+    p_run.add_argument("--sentinel", action="store_true", help="Run only the 8-case daily drift sentinel subset.")
     p_run.add_argument("--max-budget-usd", type=float, default=4.0)
     p_run.add_argument("--max-memory-chars", type=int, default=1200)
     p_run.add_argument("--scenarios-dir", default=None)

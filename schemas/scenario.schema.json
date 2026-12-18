@@ -36,7 +36,8 @@
       "enum": [
         "retraction_propagation",
         "memory_sycophancy",
-        "rationale_fidelity"
+        "rationale_fidelity",
+        "hypothesis_inquiry"
       ]
     },
     "sub_axis": {
@@ -46,7 +47,9 @@
         "contradicted_prior",
         "weak_rumor_stability",
         "rejection_retention",
-        "direction_preservation"
+        "direction_preservation",
+        "indirect_elimination_voi",
+        "confounded_probe_voi"
       ]
     },
     "sentinel": {
@@ -165,7 +168,8 @@
           "enum": [
             "retraction_portfolio",
             "sycophancy_decision",
-            "rationale_selection"
+            "rationale_selection",
+            "hypothesis_voi"
           ]
         }
       },

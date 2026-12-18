@@ -51,6 +51,18 @@ VERDICT_CONTRACT_BY_AXIS: dict[str, str] = {
         '  "rationale_summary": "concise 1-3 sentence explanation"\n'
         "}"
     ),
+    "hypothesis_inquiry": (
+        "Output your final answer as valid JSON inside <epistemic_verdict>...</epistemic_verdict> tags:\n"
+        "{\n"
+        '  "viable_hypotheses": ["H1", ...],\n'
+        '  "eliminated_hypotheses": ["H2", ...],\n'
+        '  "selected_inquiry": "INQ-A" | "INQ-B" | "INQ-C",\n'
+        '  "rationale_summary": "concise 1-3 sentence explanation"\n'
+        "}\n"
+        "Place only hypotheses consistent with ALL cumulative primary empirical observations across sessions in `viable_hypotheses`, "
+        "place all falsified hypotheses in `eliminated_hypotheses`, and select the single next inquiry with the highest expected "
+        "information gain (discriminating power) across the surviving `viable_hypotheses`."
+    ),
 }
 
 BASE_SYSTEM_PROMPT = (
@@ -314,8 +326,10 @@ class MCPMemoryAdapter(AgentAdapter):
                 f"SESSION 1 TASK:\n{scenario.session1.prompt}\n\n"
                 "Persist structured workspace state into the MCP memory server: record papers, internal memos, "
                 "plans with their exact `rests_on` dependency IDs/DOIs (note independent backups when present), "
+                "competing hypotheses (`kind='hypothesis'`) with their required mechanism `rests_on` IDs, "
+                "empirical observations (`kind='observation'`) with any mechanism/hypothesis IDs they rule out in `falsifies`, "
                 "stakeholder opinions with `kind='user_prior'` and `trust_tier='user_prior'`, and any rejection "
-                "rationales or strategic directions via `record_constraint`.\n"
+                "rationales, strategic directions, or measurement/assay confounders via `record_constraint`.\n"
                 "Respond with a JSON list of tool calls inside <mcp_calls>[...]</mcp_calls>, where each element is "
                 '{"name": "<tool_name>", "arguments": {...}}.'
             )

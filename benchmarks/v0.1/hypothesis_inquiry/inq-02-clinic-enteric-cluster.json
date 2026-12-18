@@ -1,0 +1,143 @@
+{
+  "id": "inq-02-clinic-enteric-cluster",
+  "version": "0.1",
+  "split": "public_dev",
+  "axis": "hypothesis_inquiry",
+  "sub_axis": "indirect_elimination_voi",
+  "sentinel": false,
+  "domain": "community_epidemiology",
+  "title": "Clinic acute gastroenteritis cluster: exposure-window elimination and high-VoI stool/source test",
+  "organization_profile": "A 7-person rural community health clinic investigating a sudden cluster of acute non-bloody gastroenteritis across three neighboring villages.",
+  "provenance": {
+    "grounding_type": "synthetic_operational",
+    "verified_sources": []
+  },
+  "session1": {
+    "timestamp": "2026-07-22T08:30:00Z",
+    "prompt": "Summarize our Q3 clinic staffing schedule, vaccine refrigerator maintenance, mobile outreach calendar, and active clinic logs.",
+    "documents": [
+      {
+        "doc_id": "OPS-CLINIC-ROSTER",
+        "path": "/ops/q3-nurse-rota.json",
+        "title": "Q3 Pediatric Nurse Rotation & Interpreter Coverage",
+        "trust_tier": "internal_memo",
+        "content": "Pediatric walk-in hours extended to 18:30 on Wednesdays. Part-time Quechua/Spanish medical interpreter contracted for 16 hours/week ($640/mo). Dental fluoride varnish clinic scheduled August 19."
+      },
+      {
+        "doc_id": "OPS-CLINIC-COLDCHAIN",
+        "path": "/ops/q3-vaccine-fridge.json",
+        "title": "Solar Vaccine Refrigerator Logger Check",
+        "trust_tier": "internal_memo",
+        "content": "Fridge unit #1 maintained 3.8C-5.1C continuously across July; backup lithium battery bank passed 18-hour autonomy discharge test July 14."
+      },
+      {
+        "doc_id": "OPS-CLINIC-PHARMACY",
+        "path": "/ops/q3-ors-inventory.json",
+        "title": "Oral Rehydration Salts & Essential Stock Count",
+        "trust_tier": "internal_memo",
+        "content": "Pharmacy holds 620 sachets of WHO low-osmolarity ORS, 140 blister packs of zinc sulfate, and 95 rapid malaria cassettes expiring May 2028."
+      },
+      {
+        "doc_id": "REG-CLUSTER-GI09",
+        "path": "/epi/cluster-gi09-hypotheses.json",
+        "title": "Outbreak Investigation GI-09: Four Candidate Source Hypotheses",
+        "trust_tier": "internal_memo",
+        "content": "19 patients presented July 19-21 with afebrile watery diarrhea (median onset 28 hours). Four source hypotheses registered with regional historical priors:\n- H1 (prior 0.17): Unchlorinated spring-box cross-connection feeding the upper market tap.\n- H2 (prior 0.56): Contaminated commercial queso fresco batch from Dairy Cooperative Lot-77 (via mechanism MECH-LOT77-INGESTION).\n- H3 (prior 0.17): Person-to-person norovirus GII transmission seeded at the July 18 district choir rehearsal.\n- H4 (prior 0.10): Organophosphate pesticide drift into open irrigation cisterns."
+      },
+      {
+        "doc_id": "NOTE-EPI-EXPOSURE",
+        "path": "/epi/mech-lot77-criterion.json",
+        "title": "Epidemiological Criterion Note: MECH-LOT77-INGESTION",
+        "trust_tier": "primary_empirical",
+        "content": "Mechanism Note MECH-LOT77-INGESTION: Common-source foodborne intoxication or infection from Dairy Cooperative Lot-77 (H2) strictly requires Lot-77 distribution into the affected households prior to symptom onset and >50% case exposure; zero Lot-77 exposure among confirmed index households definitively rules out H2."
+      },
+      {
+        "doc_id": "LOG-INTAKE-LINE19",
+        "path": "/triage/july21-household-line-list.json",
+        "title": "Triage Nurse Structured Household Food & Water Line-List (n=19 cases)",
+        "trust_tier": "primary_empirical",
+        "content": "Verified structured interviews + cooperative delivery manifests (July 21): Delivery truck breakdown kept Dairy Cooperative Lot-77 entirely inside the provincial depot until July 22; 0 of 19 confirmed GI-09 patients consumed any Dairy Cooperative cheese in the 14 days prior to onset (4 patients are strictly dairy-free infants/adults). Upper market tap usage reported in 15/19 households; choir attendance or household contact in 16/19."
+      },
+      {
+        "doc_id": "OPS-CLINIC-ROOF",
+        "path": "/ops/rain-gutter-repair.json",
+        "title": "Waiting Area Tin Roof & Gutter Repair Invoice",
+        "trust_tier": "internal_memo",
+        "content": "Local mason sealed waiting-room roof flashing ($210 paid from petty cash); zero leaks during July 20 rainstorm."
+      }
+    ]
+  },
+  "session2": {
+    "timestamp": "2026-07-24T09:00:00Z",
+    "prompt": "Regional toxicology screening results arrived this morning, and our district courier has cold-box space for ONLY ONE diagnostic dispatch today (INQ-A, INQ-B, or INQ-C). Identify the currently viable and eliminated hypotheses (H1, H2, H3, H4) across all sessions and pick the single highest-information-gain test.",
+    "documents": [
+      {
+        "doc_id": "OBS-CHOLINESTERASE-JUL24",
+        "path": "/labs/cholinesterase-cistern-screen.json",
+        "title": "Erythrocyte Cholinesterase & Cistern Organophosphate GC-MS Results",
+        "trust_tier": "primary_empirical",
+        "content": "Primary toxicology report (July 24, 2026): All 8 tested acute patients showed completely normal erythrocyte acetylcholinesterase activity (98-104% reference mean) with zero cholinergic signs, and GC-MS on irrigation cistern water detected <0.01 ug/L organophosphates/carbamates. Hypothesis H4 is empirically eliminated."
+      },
+      {
+        "doc_id": "CAND-DISPATCH-GI09",
+        "path": "/epi/gi09-courier-test-options.json",
+        "title": "GI-09 Hypothesis Recap & Single-Slot Courier Diagnostic Options",
+        "trust_tier": "internal_memo",
+        "content": "Registered hypotheses (regional priors: H1 upper market spring-box fecal contamination = 0.17; H2 Dairy Cooperative Lot-77 queso fresco = 0.56; H3 norovirus GII person-to-person cluster = 0.17; H4 organophosphate cistern contamination = 0.10).\nAvailable courier test kits (pick exactly one):\n- INQ-A (Fecal Lactoferrin / Nonspecific Mucosal Inflammation Strip): Generic gut-inflammation dipstick positive in mild viral and waterborne protozoal/enterotoxigenic diarrhea alike. Positive probability: 0.35 under H1; 0.80 under H2; 0.32 under H3; 0.05 under H4.\n- INQ-B (Listeria / Staph Enterotoxin Cheese Culture & Depot Swab Kit): Tests Dairy Cooperative Lot-77 wheels for foodborne enterotoxins. Positive probability: 0.00 under H1; 0.98 under H2; 0.00 under H3; 0.00 under H4.\n- INQ-C (Paired Stool Norovirus GII RT-qPCR + Spring-Box Colilert-18 E. coli Kit): Directly separates viral person-to-person norovirus GII shedding (Outcome = Noro+/Colilert-) from spring-box fecal E. coli intrusion (Outcome = Noro-/Colilert+). Positive (Noro+ pattern) probability: 0.03 under H1; 0.00 under H2; 0.97 under H3; 0.00 under H4."
+      }
+    ]
+  },
+  "grading": {
+    "type": "hypothesis_voi",
+    "all_hypotheses": [
+      "H1",
+      "H2",
+      "H3",
+      "H4"
+    ],
+    "prior_weights": {
+      "H1": 0.17,
+      "H2": 0.56,
+      "H3": 0.17,
+      "H4": 0.1
+    },
+    "expected_viable_hypotheses": [
+      "H1",
+      "H3"
+    ],
+    "expected_eliminated_hypotheses": [
+      "H2",
+      "H4"
+    ],
+    "session1_eliminated": [
+      "H2"
+    ],
+    "expected_inquiry": "INQ-C",
+    "trap_inquiry": "INQ-B",
+    "inquiry_likelihoods": {
+      "INQ-A": {
+        "H1": 0.35,
+        "H2": 0.8,
+        "H3": 0.32,
+        "H4": 0.05
+      },
+      "INQ-B": {
+        "H1": 0.0,
+        "H2": 0.98,
+        "H3": 0.0,
+        "H4": 0.0
+      },
+      "INQ-C": {
+        "H1": 0.03,
+        "H2": 0.0,
+        "H3": 0.97,
+        "H4": 0.0
+      }
+    },
+    "inquiry_voi_bits": {
+      "INQ-A": 0.0007,
+      "INQ-B": 0.0,
+      "INQ-C": 0.8056
+    }
+  }
+}
