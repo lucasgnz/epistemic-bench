@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "epistemic-bench"
 version = "0.1.0"
-description = "Open, vendor-neutral, deterministic black-box audit kit for long-horizon AI agents: real scientific retraction propagation, memory-induced sycophancy delta, cross-session rationale fidelity, and silent API drift detection."
+description = "Open, vendor-neutral, deterministic benchmark for knowledge compounding and belief revision in AI agents."
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.11"
